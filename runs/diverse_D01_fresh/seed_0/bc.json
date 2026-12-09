@@ -1,0 +1,54 @@
+{
+  "levels": [
+    "D01"
+  ],
+  "episodes": 382,
+  "transitions": 96822,
+  "requested_transitions": 20000,
+  "witnesses": [
+    {
+      "level": "D01@1",
+      "episodes": 65,
+      "transitions": 5070
+    },
+    {
+      "level": "D01@2",
+      "episodes": 32,
+      "transitions": 5088
+    },
+    {
+      "level": "D01@4",
+      "episodes": 16,
+      "transitions": 5104
+    },
+    {
+      "level": "D01@7",
+      "episodes": 6,
+      "transitions": 5772
+    }
+  ],
+  "dagger_rounds": 3,
+  "learning_rate": 0.001,
+  "action_accuracy": {
+    "light": {
+      "1": 1.0,
+      "4": 1.0,
+      "7": 0.9999999403953552
+    },
+    "shadow": {
+      "0": 1.0,
+      "2": 0.9999999403953552,
+      "4": 0.9990525245666504,
+      "5": 1.0
+    }
+  },
+  "round_validation_success": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "policy_loss": 0.002006990135887463,
+  "value_loss": 7.937881984710693,
+  "validation_success_rate": 1.0
+}

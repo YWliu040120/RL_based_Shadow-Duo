@@ -1,11 +1,20 @@
-# 环境接口
+# Diverse 环境接口
 
-布局版本 2 使用 6720×540 长地图和 960×540 跟随视窗，包含七个连续区域，超时上限为 2400 个决策步（160 秒）。48 维向量中的平台、宝石、机关、地形槽位随 Shadow 当前区域切换；`state()` 同样是压缩结构化状态，并非包含整张地图所有对象。旧短地图模型的观测语义已失效，需要从头训练。
+`ShadowDuoParallelEnv(level_id="D01", render_mode=None, observation_mode="global", reward_mode="dense")` 实现 PettingZoo Parallel API。当前仅提供 D01–D08，默认 D01；旧关卡 ID 不再加载。
 
-长地图的 potential 为整条路线剩余 Shadow 距离、Light 出口距离和未完成必要目标比例的负加权和；原来的单缺口阶段潜势只用于旧模块物理回归测试。
+`reset(seed)` 返回角色观测和 info；`step` 必须同时提供 `light` 与 `shadow`。Light 动作编码为 `move=id//3-1, turn=id%3-1`，共 9 种；Shadow 编码为 `move=id//2-1, jump=bool(id%2)`，共 6 种。每个决策步有四个 60 Hz 物理步。超时上限为 2400 决策步，即 160 秒。
 
-`ShadowDuoParallelEnv(level_id="L01", render_mode=None, observation_mode="global", reward_mode="dense")` 实现 PettingZoo Parallel API。`reset(seed)` 返回两个角色的观测和信息；`step` 必须同时提供 `light` 与 `shadow` 动作。结束时两个角色同时终止或截断，`agents` 清空。
+两名角色均使用 96 维归一化全局结构化观测，包括位置、速度、当前公开目标、光源控制点精细距离、附近平台与门、时钟相位、后续四个目标及完成进度。`state()` 是同维度的压缩 critic 输入，不是完整地图对象列表。仅支持 global；窗口和 RGB 渲染都固定为 960×540，摄像机随角色横纵滚动，小地图显示 Light 和 Shadow。
 
-每个决策步含四个 60 Hz 物理步。Light 动作 `move = id // 3 - 1`、`turn = id % 3 - 1`；Shadow 动作 `move = id // 2 - 1`、`jump = bool(id % 2)`。`state()` 是完整 48 维向量。`observation_mode="local"` 对超出 260 单位的队友、平台和目标字段进行遮蔽；这一模式仍需做信息泄露审计后再用于正式论文实验。
+检查点完成要求 Shadow 收集当地宝石、在目标位置站稳，并且 Light 到达对应操作位置。检查点按顺序完成，门只影响所在高度的角色。影桥需要当前任务的控制点对准且光源角度接近零。平台为单向支撑面，地图允许下落换层与反向折返。
 
-奖励模式 `dense`：通关 +20，死亡 -5，必要宝石 +2，必要开关 +1，每步 -0.005，无效空中跳跃 -0.01。`sparse` 移除宝石和开关奖励。`potential` 在稀疏奖励上加入潜势 shaping `0.99 * Φ(next) - Φ(current)`：Φ 是分阶段 cost-to-go（接近悬崖 → 平台覆盖缺口 → 有支撑跨越 → 完成宝石与开关 → 抵达出口），取值 [-3.4, 0]；通关步潜势归零，死亡步不加 shaping，使 -5 死亡惩罚不被剩余成本抵扣。`info` 含 `success`、`death_reason`、`team_reward`、`gems_collected`、`switches_completed`、`episode_step`、`level_id`、`seed`。
+D01–D07 的完整地图为固定布局；D08 按 seed 选择模板、扰动横坐标并组合周期门，每张生成图会验证规则通关见证。`D05@2` 等后缀代表截取两次跨越的短任务，短任务窗口随 seed 变化；`@7` 表示完整路线，而不是固定七个节点。
+
+奖励为两个角色共享，统计团队回报时只累计一次：
+
+- 基础奖励：通关 +20，死亡 -5，每步 -0.005。
+- dense：必要宝石 +2、必要机关 +1、无效空中跳跃 -0.01，首次站上影桥 +0.5、首次跨越缺口 +1。
+- sparse：仅基础奖励。
+- potential：基础奖励加 `gamma*Φ(next)-Φ(current)`；Φ 为剩余检查点比例、局部目标距离和光源控制距离的负加权和。成功时终止潜势为零，死亡时不加 shaping。奖励折扣应与训练 gamma 一致。
+
+info 包括成功、死亡原因、团队奖励、宝石/机关完成数、步数、关卡 ID 与 seed。所有角色同时终止或截断，随后 `agents` 清空。动作回放通过最后状态快照校验可复现性。

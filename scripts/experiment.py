@@ -10,7 +10,7 @@ from shadow_duo.evaluation.metrics import summarize_runs
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--levels", nargs="+", default=["L01", "L02", "L03"])
+    parser.add_argument("--levels", nargs="+", default=[f"D{i:02d}" for i in range(1, 9)])
     parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     parser.add_argument("--model", action="append", default=[],

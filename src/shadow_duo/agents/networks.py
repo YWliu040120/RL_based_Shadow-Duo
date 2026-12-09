@@ -13,8 +13,10 @@ def mlp(input_dim, output_dim, hidden=(128, 128)):
 
 
 class PolicyBundle(nn.Module):
-    def __init__(self, algorithm="mappo", observation_dim=48):
+    def __init__(self, algorithm="mappo", observation_dim=96):
         super().__init__()
+        if observation_dim != 96:
+            raise ValueError("Only 96-dimensional diverse checkpoints are supported")
         self.algorithm = algorithm
         self.observation_dim = observation_dim
         self.light = mlp(observation_dim, 9)

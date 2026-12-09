@@ -12,8 +12,11 @@ class Curriculum:
     threshold: float = 0.8
     rehearsal_fraction: float = 0.2
     stage: int = 0
+    family: str = "D"
 
     def __post_init__(self):
+        if self.family != "D":
+            raise ValueError("Unknown curriculum family")
         if not self.stages or any(len(s) != 1 or s[0] not in (1, 2, 4, 7) for s in self.stages):
             raise ValueError("Curriculum stages must contain route lengths: [1], [2], [4], [7]")
         if self.stages[-1][0] != 7:
@@ -24,13 +27,15 @@ class Curriculum:
         return self.stages[self.stage][0]
 
     def current_levels(self):
-        return (f"L01@{self.section_count}",) if self.section_count < 7 else tuple(
-            f"L{i:02d}@7" for i in range(1, 8)) + ("L08@7",)
+        if self.section_count == 1:
+            return ("D01@1",)
+        return tuple(f"D{i:02d}@{self.section_count}" for i in range(1, 9))
 
     def choose(self):
         if self.stage and random.random() < self.rehearsal_fraction:
-            earlier = [count for stage in self.stages[:self.stage] for count in stage]
-            return f"L01@{random.choice(earlier)}"
+            count = random.choice([s[0] for s in self.stages[:self.stage]])
+            name = f"D{random.randint(1,8):02d}" if count > 1 else "D01"
+            return f"{name}@{count}"
         return random.choice(self.current_levels())
 
     @staticmethod

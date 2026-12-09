@@ -1,0 +1,201 @@
+{
+  "levels": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08"
+  ],
+  "episodes": 259,
+  "transitions": 121860,
+  "requested_transitions": 20000,
+  "witnesses": [
+    {
+      "level": "D01@1",
+      "episodes": 9,
+      "transitions": 702
+    },
+    {
+      "level": "D02@1",
+      "episodes": 10,
+      "transitions": 650
+    },
+    {
+      "level": "D03@1",
+      "episodes": 8,
+      "transitions": 634
+    },
+    {
+      "level": "D04@1",
+      "episodes": 9,
+      "transitions": 633
+    },
+    {
+      "level": "D05@1",
+      "episodes": 9,
+      "transitions": 680
+    },
+    {
+      "level": "D06@1",
+      "episodes": 9,
+      "transitions": 702
+    },
+    {
+      "level": "D07@1",
+      "episodes": 8,
+      "transitions": 632
+    },
+    {
+      "level": "D08@1",
+      "episodes": 9,
+      "transitions": 684
+    },
+    {
+      "level": "D01@2",
+      "episodes": 4,
+      "transitions": 636
+    },
+    {
+      "level": "D02@2",
+      "episodes": 5,
+      "transitions": 670
+    },
+    {
+      "level": "D03@2",
+      "episodes": 4,
+      "transitions": 636
+    },
+    {
+      "level": "D04@2",
+      "episodes": 5,
+      "transitions": 714
+    },
+    {
+      "level": "D05@2",
+      "episodes": 4,
+      "transitions": 636
+    },
+    {
+      "level": "D06@2",
+      "episodes": 4,
+      "transitions": 636
+    },
+    {
+      "level": "D07@2",
+      "episodes": 4,
+      "transitions": 646
+    },
+    {
+      "level": "D08@2",
+      "episodes": 5,
+      "transitions": 773
+    },
+    {
+      "level": "D01@4",
+      "episodes": 2,
+      "transitions": 638
+    },
+    {
+      "level": "D02@4",
+      "episodes": 3,
+      "transitions": 807
+    },
+    {
+      "level": "D03@4",
+      "episodes": 2,
+      "transitions": 648
+    },
+    {
+      "level": "D04@4",
+      "episodes": 3,
+      "transitions": 858
+    },
+    {
+      "level": "D05@4",
+      "episodes": 2,
+      "transitions": 680
+    },
+    {
+      "level": "D06@4",
+      "episodes": 2,
+      "transitions": 638
+    },
+    {
+      "level": "D07@4",
+      "episodes": 2,
+      "transitions": 642
+    },
+    {
+      "level": "D08@4",
+      "episodes": 2,
+      "transitions": 653
+    },
+    {
+      "level": "D01@7",
+      "episodes": 1,
+      "transitions": 962
+    },
+    {
+      "level": "D02@7",
+      "episodes": 1,
+      "transitions": 948
+    },
+    {
+      "level": "D03@7",
+      "episodes": 1,
+      "transitions": 969
+    },
+    {
+      "level": "D04@7",
+      "episodes": 1,
+      "transitions": 1079
+    },
+    {
+      "level": "D05@7",
+      "episodes": 1,
+      "transitions": 982
+    },
+    {
+      "level": "D06@7",
+      "episodes": 1,
+      "transitions": 932
+    },
+    {
+      "level": "D07@7",
+      "episodes": 1,
+      "transitions": 970
+    },
+    {
+      "level": "D08@7",
+      "episodes": 1,
+      "transitions": 948
+    }
+  ],
+  "dagger_rounds": 3,
+  "learning_rate": 0.001,
+  "action_accuracy": {
+    "light": {
+      "1": 0.8971043825149536,
+      "4": 0.9983681440353394,
+      "7": 0.9091495275497437
+    },
+    "shadow": {
+      "0": 0.9204216599464417,
+      "2": 0.990717351436615,
+      "4": 0.9946481585502625,
+      "5": 1.0
+    }
+  },
+  "round_validation_success": [
+    0.25,
+    0.5,
+    0.75,
+    0.25
+  ],
+  "policy_loss": 0.0037105265440186487,
+  "value_loss": 6.805481637120247,
+  "validation_success_rate": 1.0
+}

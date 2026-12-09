@@ -1,0 +1,87 @@
+{
+  "fps": 15,
+  "videos": [
+    {
+      "file": "universal_D01.mp4",
+      "replay": "universal_D01.json",
+      "checkpoint": "best.pt",
+      "level": "D01",
+      "seed": 20000,
+      "success": true,
+      "steps": 956
+    },
+    {
+      "file": "universal_D02.mp4",
+      "replay": "universal_D02.json",
+      "checkpoint": "best.pt",
+      "level": "D02",
+      "seed": 20000,
+      "success": true,
+      "steps": 940
+    },
+    {
+      "file": "universal_D03.mp4",
+      "replay": "universal_D03.json",
+      "checkpoint": "best.pt",
+      "level": "D03",
+      "seed": 20000,
+      "success": true,
+      "steps": 959
+    },
+    {
+      "file": "universal_D04.mp4",
+      "replay": "universal_D04.json",
+      "checkpoint": "best.pt",
+      "level": "D04",
+      "seed": 20000,
+      "success": true,
+      "steps": 1091
+    },
+    {
+      "file": "universal_D05.mp4",
+      "replay": "universal_D05.json",
+      "checkpoint": "best.pt",
+      "level": "D05",
+      "seed": 20000,
+      "success": true,
+      "steps": 969
+    },
+    {
+      "file": "universal_D06.mp4",
+      "replay": "universal_D06.json",
+      "checkpoint": "best.pt",
+      "level": "D06",
+      "seed": 20000,
+      "success": true,
+      "steps": 927
+    },
+    {
+      "file": "universal_D07.mp4",
+      "replay": "universal_D07.json",
+      "checkpoint": "best.pt",
+      "level": "D07",
+      "seed": 20000,
+      "success": true,
+      "steps": 958
+    },
+    {
+      "file": "universal_D08_timeout_seed20000.mp4",
+      "replay": "universal_D08_timeout_seed20000.json",
+      "checkpoint": "best.pt",
+      "level": "D08",
+      "seed": 20000,
+      "success": false,
+      "steps": 2400
+    },
+    {
+      "file": "universal_D08_success_seed20003.mp4",
+      "replay": "universal_D08_success_seed20003.json",
+      "checkpoint": "best.pt",
+      "level": "D08",
+      "seed": 20003,
+      "success": true,
+      "steps": 962,
+      "selection_note": "First successful seed after trying 20000–20003; illustrative successful rollout, not a random success-rate estimate."
+    }
+  ]
+}

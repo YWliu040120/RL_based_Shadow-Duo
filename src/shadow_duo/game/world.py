@@ -9,7 +9,7 @@ from .lighting import project
 
 
 class World:
-    def __init__(self, level_id="L01", seed=None, config=None, level_override=None):
+    def __init__(self, level_id="D01", seed=None, config=None, level_override=None):
         self.level_id = level_id
         self.level_override = level_override
         self.level = copy.deepcopy(level_override) if level_override is not None else load_level(level_id, seed)
@@ -19,7 +19,8 @@ class World:
         self.reset()
 
     def reset(self):
-        if self.level_override is None and self.level_id.split("@")[0] == "L08":
+        if self.level_override is None and (self.level_id.split("@")[0] == "D08"
+                or (self.level_id.startswith("D") and "@" in self.level_id)):
             self.level = load_level(self.level_id, self.seed)
         lv = self.level
         self.light_x = float(lv["light"]["spawn"][0])
@@ -30,6 +31,7 @@ class World:
         self.grounded = True
         self.support = "solid"
         self.physics_tick = 0
+        self.route_index = 1
         self.platforms = self._project()
         self.collected = set()
         self.completed_switches = set()
@@ -57,6 +59,9 @@ class World:
         receivers = {receiver["id"]: receiver for receiver in self.level["receivers"]}
         for index, occluder in enumerate(self.level["occluders"]):
             receiver = receivers.get(occluder.get("receiver_id")) or self.level["receivers"][index]
+            if "control_x" in receiver and (receiver["route_index"] != self.route_index
+                    or abs(self.light_x - receiver["control_x"]) > 20 or abs(self.theta) > .04):
+                continue
             endpoints = copy.deepcopy(occluder["endpoints"])
             motion = occluder.get("motion")
             if motion:
@@ -108,6 +113,9 @@ class World:
         self.shadow_x = min(self.level["world_size"][0] - self.width,
                             max(0, self.shadow_x + sm * cfg["shadow_speed"] * dt))
         for gate in self.level.get("gates", []):
+            if "y" in gate and not (self.shadow_y < gate["y"] + gate["height"]
+                                    and self.shadow_y + self.height > gate["y"]):
+                continue
             if not self.gate_open(gate) and self.shadow_x < gate["x"] + gate["width"] and self.shadow_x + self.width > gate["x"]:
                 if sm > 0:
                     self.shadow_x = gate["x"] - self.width
@@ -145,6 +153,8 @@ class World:
                 if gem.get("required", True):
                     self.events["gems"] += 1
         for switch in self.level["switches"]:
+            if switch.get("kind") == "checkpoint":
+                continue
             sx, sy = switch["position"]
             if switch.get("kind") == "light":
                 activated = abs(self.light_x - sx) <= switch.get("radius", 14)
@@ -167,12 +177,20 @@ class World:
             self.dead = True
             self.death_reason = "hazard_or_fall"
             return
-        goals = all(not g.get("required", True) or g["id"] in self.collected for g in self.level["gems"])
-        goals &= all(not s.get("required", True) or s["id"] in self.completed_switches for s in self.level["switches"])
-        lx = self.level["light"]["exit"][0]
-        sx = self.level["shadow"]["exit"][0]
-        gates_open = all(self.gate_open(gate) for gate in self.level.get("gates", []))
-        self.success = bool(goals and gates_open and abs(self.light_x - lx) <= 24 and abs(self.shadow_x - sx) <= 30 and self.grounded)
+        if self.route_index < len(self.level["route"]):
+            node = self.level["route"][self.route_index]
+            x, y = node["position"]
+            if (abs(self.shadow_x - x) <= node["radius"] and self.grounded
+                    and abs(self.shadow_y + self.height - y) < 2
+                    and abs(self.light_x - node["light_target"]) <= 20):
+                switch_id = f"S{self.route_index}"
+                if any(s["id"] == switch_id for s in self.level["switches"]):
+                    self.completed_switches.add(switch_id)
+                    self.events["switches"] += 1
+                self.route_index += 1
+        self.success = (self.route_index == len(self.level["route"])
+                        and len(self.collected) == len(self.level["gems"]))
+        return
 
     def gate_open(self, gate):
         if gate.get("kind") == "timed":
@@ -180,56 +198,16 @@ class World:
         return all(switch in self.completed_switches for switch in gate.get("requires", []))
 
     def potential(self):
-        """Staged cost-to-go in [-3.4, 0]. Terms follow the solution stages:
-        approach the gap, bridge it with a platform, cross with support, clear
-        objectives, reach the exits. The env zeroes shaping on the death
-        transition so this remaining cost is never forgiven by dying."""
-        width = self.level["world_size"][0]
-        if self.level.get("sections"):
-            goals = self.level["gems"] + self.level["switches"]
-            remaining = sum(g["id"] not in self.collected and g["id"] not in self.completed_switches
-                            for g in goals if g.get("required", True))
-            total = sum(g.get("required", True) for g in goals)
-            # Progress over the entire route, with persistent objective costs.
-            return -(1.4 * max(0, self.level["shadow"]["exit"][0] - self.shadow_x) / width
-                     + 0.6 * abs(self.level["light"]["exit"][0] - self.light_x) / width
-                     + 1.0 * remaining / max(1, total))
-        remaining = 0.0
-        gap_start = None
-        for start, end, top in self.gaps:
-            if self.shadow_x >= end:
-                continue
-            gap_start = start
-            remaining += 0.6 * max(0.0, start - self.shadow_x) / width
-            feet = self.shadow_y + self.height
-            supported = self.grounded or feet <= top + 1.0
-            span = min(1.0, max(0.0, (end - self.shadow_x) / (end - start)))
-            remaining += 0.6 * (span if supported else 1.0)
-            covered, cursor = 0.0, start
-            for left, right in sorted((p[0], p[1]) for p in self.platforms.values()):
-                left, right = max(left, start, cursor), min(right, end)
-                if right > left:
-                    covered += right - left
-                    cursor = right
-            remaining += 0.8 * (1.0 - min(1.0, covered / (end - start)))
-            break
-        gems = [g for g in self.level["gems"] if g.get("required", True) and g["id"] not in self.collected]
-        switches = [s for s in self.level["switches"] if s.get("required", True) and s["id"] not in self.completed_switches]
-        total = sum(g.get("required", True) for g in self.level["gems"]) + \
-            sum(s.get("required", True) for s in self.level["switches"])
-        remaining += 0.4 * (len(gems) + len(switches)) / total if total else 0.0
-        reach = self.shadow_x if gap_start is None else min(self.shadow_x, gap_start)
-        shadow_targets = [g["position"][0] for g in gems] + \
-            [s["position"][0] for s in switches if s.get("kind") != "light"]
-        if shadow_targets:
-            remaining += 0.2 * min(abs(reach - x) for x in shadow_targets) / width
-        light_targets = [s["position"][0] for s in switches if s.get("kind") == "light"]
-        if light_targets:
-            remaining += 0.2 * min(abs(self.light_x - x) for x in light_targets) / width
-        if not gems and not switches:
-            remaining += 0.3 * abs(self.shadow_x - self.level["shadow"]["exit"][0]) / width
-            remaining += 0.3 * abs(self.light_x - self.level["light"]["exit"][0]) / width
-        return -remaining
+        """Remaining mission checkpoints plus bounded local approach costs."""
+        route = self.level["route"]
+        if self.route_index == len(route):
+            return 0.
+        node = route[self.route_index]
+        x, y = node["position"]
+        distance = math.hypot(x - self.shadow_x, y - self.shadow_y - self.height)
+        return -(2.5 * (len(route) - self.route_index) / len(route)
+                 + .3 * min(1., distance / 600)
+                 + .2 * min(1., abs(self.light_x - node["control_x"]) / 600))
 
     def step(self, light_action, shadow_action):
         if self.dead or self.success:
@@ -245,7 +223,8 @@ class World:
         return copy.copy(self.events)
 
     def snapshot(self):
-        return (round(self.light_x, 6), round(self.theta, 8), round(self.shadow_x, 6),
+        state = (round(self.light_x, 6), round(self.theta, 8), round(self.shadow_x, 6),
                 round(self.shadow_y, 6), round(self.shadow_vy, 6), self.support,
                 tuple(sorted(self.collected)), tuple(sorted(self.completed_switches)),
                 self.episode_step, self.physics_tick, self.dead, self.success)
+        return state + (self.route_index,)

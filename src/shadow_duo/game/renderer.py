@@ -44,7 +44,7 @@ def render(env):
     width, height = w.level["world_size"]
     if env.render_mode == "human":
         if env._screen is None:
-            env._screen = pygame.display.set_mode((960, height))
+            env._screen = pygame.display.set_mode((960, 540))
             pygame.display.set_caption("Shadow Duo")
         surface = pygame.Surface((width, height))
     else:
@@ -72,22 +72,43 @@ def render(env):
             pygame.draw.rect(surface, color, (switch["position"][0] - 14, switch["position"][1] - 9, 28, 9))
     for gate in w.level.get("gates", []):
         color = (83, 214, 127) if w.gate_open(gate) else (237, 87, 104)
-        pygame.draw.rect(surface, color, (gate["x"], 400, gate["width"], 50), 2 if w.gate_open(gate) else 0)
+        pygame.draw.rect(surface, color, (gate["x"], gate["y"], gate["width"], gate["height"]), 2 if w.gate_open(gate) else 0)
+    for index, node in enumerate(w.level.get("route", [])):
+        x, y = node["position"]
+        color = (83, 214, 127) if index < w.route_index else (255, 211, 100)
+        pygame.draw.circle(surface, color, (round(x), round(y - 65)), 12, 2)
+        if index == w.route_index:
+            pygame.draw.line(surface, color, (x, y - 90), (x, y - 82), 3)
     ready = all(not g.get("required", True) or g["id"] in w.collected for g in w.level["gems"])
     ready &= all(not s.get("required", True) or s["id"] in w.completed_switches
                  for s in w.level["switches"])
-    ready &= all(w.gate_open(g) for g in w.level.get("gates", []))
+    ready &= w.route_index >= len(w.level["route"]) - 1
     draw_exit(surface, w.level["light"]["exit"][0], 112, (255, 211, 100), "LIGHT", ready)
-    draw_exit(surface, w.level["shadow"]["exit"][0], 450, (196, 143, 255), "SHADOW", ready)
+    draw_exit(surface, w.level["shadow"]["exit"][0], w.level["shadow"]["exit"][1] + w.height,
+              (196, 143, 255), "SHADOW", ready)
     pygame.draw.circle(surface, (255, 206, 69), (round(w.light_x), round(w.light_y)), 14)
     pygame.draw.rect(surface, (178, 115, 227), (w.shadow_x, w.shadow_y, w.width, w.height), border_radius=6)
     font = pygame.font.SysFont(None, 25)
     camera_x = max(0, min(width - 960, int(w.shadow_x - 350)))
-    viewport = pygame.Surface((960, height))
-    viewport.blit(surface, (-camera_x, 0))
+    camera_y = max(0, min(height - 540, int(w.shadow_y - 300)))
+    viewport = pygame.Surface((960, 540))
+    viewport.fill((19, 21, 43))
+    viewport.blit(surface, (-camera_x, -camera_y))
     surface = viewport
     label = f"{w.level['id']}  step {w.episode_step}  gems {len(w.collected)}/{len(w.level['gems'])}"
     surface.blit(font.render(label, True, (240, 240, 246)), (20, 18))
+    if w.level.get("suite") == "diverse":
+        label = f"Checkpoint {w.route_index-1}/{len(w.level['route'])-1}   Light x={w.light_x:.0f}"
+        surface.blit(font.render(label, True, (255, 211, 100)), (20, 46))
+        node = w.level["route"][min(w.route_index, len(w.level["route"])-1)]
+        target_x, target_y = node["position"]
+        label = f"Target ({target_x:.0f}, {target_y:.0f})  Light control {node['control_x']:.0f}"
+        surface.blit(font.render(label, True, (190, 194, 220)), (20, 74))
+        pygame.draw.rect(surface, (45, 48, 68), (700, 12, 240, 100))
+        for x, y, rw, rh in w.level["solids"]:
+            pygame.draw.rect(surface, (139, 147, 171), (700+x/width*240, 12+y/height*100, max(3,rw/width*240), 2))
+        pygame.draw.circle(surface, (255, 211, 100), (round(700+w.light_x/width*240), 19), 4)
+        pygame.draw.circle(surface, (196, 143, 255), (round(700+w.shadow_x/width*240), round(12+w.shadow_y/height*100)), 4)
     if env.render_mode == "human":
         env._screen.blit(surface, (0, 0))
         pygame.display.flip()

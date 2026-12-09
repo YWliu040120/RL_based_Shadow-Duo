@@ -1,0 +1,24 @@
+{
+  "fps": 15,
+  "videos": [
+    {
+      "file": "mappo_latest_D01.mp4",
+      "replay": "mappo_latest_D01.json",
+      "checkpoint": "latest.pt",
+      "level": "D01",
+      "seed": 20000,
+      "success": true,
+      "steps": 927
+    },
+    {
+      "file": "mappo_best_D01.mp4",
+      "replay": "mappo_best_D01.json",
+      "checkpoint": "best.pt",
+      "checkpoint_source": "bc",
+      "level": "D01",
+      "seed": 20000,
+      "success": true,
+      "steps": 962
+    }
+  ]
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--summary", default="docs/results/baselines_20261205/summary.json")
+    parser.add_argument("--summary", required=True)
     parser.add_argument("--output", default="baseline_success.png")
     args = parser.parse_args()
     import matplotlib

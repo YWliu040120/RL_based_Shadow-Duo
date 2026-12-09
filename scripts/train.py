@@ -11,17 +11,18 @@ from shadow_duo.training.ppo import train
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--algo", choices=["mappo"], default="mappo")
-    parser.add_argument("--level", default="L01")
+    parser.add_argument("--level", default="D01")
     parser.add_argument("--total-steps", type=int, default=20000)
     parser.add_argument("--num-envs", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
-    parser.add_argument("--config")
+    parser.add_argument("--config", default=str(Path(__file__).resolve().parents[1] / "configs" / "diverse_mappo.yaml"))
     parser.add_argument("--resume")
+    parser.add_argument("--warm-start", help="Load weights only, then start a new optimizer and validation baseline")
     parser.add_argument("--output-dir", help="Run directory; use separate directories for reward/observation experiments")
     parser.add_argument("--curriculum", help="YAML curriculum configuration")
-    parser.add_argument("--observation-mode", choices=["global", "local"], default="global")
-    parser.add_argument("--reward-mode", choices=["dense", "sparse", "potential"], default="dense")
+    parser.add_argument("--observation-mode", choices=["global"], default="global")
+    parser.add_argument("--reward-mode", choices=["dense", "sparse", "potential"], default="potential")
     parser.add_argument("--bc-steps", type=int,
                         help="Behavior-clone the scripted witness for this many transitions before PPO")
     parser.add_argument("--bc-epochs", type=int)
@@ -53,7 +54,7 @@ def main():
     bc_steps = options.pop("bc_steps", 0)
     bc_epochs = options.pop("bc_epochs", 5)
     train(algo=args.algo, level=args.level, total_steps=args.total_steps,
-          num_envs=args.num_envs, seed=args.seed, resume=args.resume, device=args.device,
+          num_envs=args.num_envs, seed=args.seed, resume=args.resume, warm_start=args.warm_start, device=args.device,
           observation_mode=args.observation_mode, reward_mode=args.reward_mode,
           bc_steps=bc_steps, bc_epochs=bc_epochs,
           checkpoint_dir=args.output_dir, **options)

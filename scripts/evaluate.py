@@ -25,12 +25,14 @@ def load_policy(checkpoint):
 def policy_actions(model, obs, state=None):
     import torch
     dim = model.observation_dim
+    if len(obs["light"]) != dim:
+        raise ValueError("Checkpoint observation dimension does not match the diverse environment")
     with torch.no_grad():
         return {"light": model.light(torch.as_tensor(obs["light"][:dim])).argmax().item(),
                 "shadow": model.shadow(torch.as_tensor(obs["shadow"][:dim])).argmax().item()}
 
 
-def evaluate(level="L01", episodes=100, split="test", policy="scripted", checkpoint=None, seed=0,
+def evaluate(level="D01", episodes=100, split="test", policy="scripted", checkpoint=None, seed=0,
              observation_mode=None, reward_mode=None, ablation="none"):
     if checkpoint:
         model = load_policy(checkpoint)
@@ -84,7 +86,7 @@ def evaluate(level="L01", episodes=100, split="test", policy="scripted", checkpo
               "timeout_rate": float(np.mean([r["timeout"] for r in records])),
               "gem_collection_rate": float(np.mean([r["gem_rate"] for r in records])),
               "shadow_use_rate": float(np.mean([r["shadow_use_rate"] for r in records])),
-              "generation_rejection_rate": rejected / (rejected + episodes) if level == "L08" else None}
+              "generation_rejection_rate": rejected / (rejected + episodes) if level.split("@")[0] == "D08" else None}
     return result
 
 
@@ -94,9 +96,9 @@ if __name__ == "__main__":
     parser.add_argument("--policy", choices=["scripted", "random"], default="scripted")
     parser.add_argument("--split", choices=["train", "validation", "test"], default="test")
     parser.add_argument("--episodes", type=int, default=100)
-    parser.add_argument("--level", default="L01")
+    parser.add_argument("--level", default="D01")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--observation-mode", choices=["global", "local"])
+    parser.add_argument("--observation-mode", choices=["global"])
     parser.add_argument("--reward-mode", choices=["dense", "sparse", "potential"])
     parser.add_argument("--ablation", choices=["none", "fixed_light", "fixed_shadow"], default="none")
     args = parser.parse_args()

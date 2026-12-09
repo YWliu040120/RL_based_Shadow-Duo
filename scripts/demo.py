@@ -14,7 +14,7 @@ from evaluate import load_policy, policy_actions
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--level", default="L01")
+    parser.add_argument("--level", default="D01")
     parser.add_argument("--checkpoint")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()

@@ -13,7 +13,7 @@ from shadow_duo.evaluation.replay import save_replay, replay
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint")
-    parser.add_argument("--level", default="L01")
+    parser.add_argument("--level", default="D01")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output", default="demo.mp4")
     parser.add_argument("--save-actions", help="Also save a deterministic action replay as JSON")

@@ -10,8 +10,8 @@ from torch.utils.tensorboard import SummaryWriter
 
 from shadow_duo.agents.networks import PolicyBundle
 from shadow_duo.envs import ShadowDuoParallelEnv
-from shadow_duo.game.world import World
 from .curriculum import Curriculum
+from .ppo_safety import actor_parameters, snapshot_actors, restore_actors, policy_kl
 
 
 def _tensor(x, device=None):
@@ -51,13 +51,17 @@ def validation_success(model, level, seed, episodes=10, observation_mode="global
     return result
 
 
-def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
+def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
           rollout_steps=256, epochs=4, minibatch_size=512, gamma=0.99,
           gae_lambda=0.95, learning_rate=3e-4, checkpoint_dir=None, resume=None,
           validation_episodes=10, device="auto", observation_mode="global",
           reward_mode="dense", curriculum=None, validation_interval=16384,
           bc_steps=0, bc_epochs=5, entropy_coef=0.01, clip_eps=0.2,
-          bc_learning_rate=1e-3, bc_min_success=0.8):
+          bc_learning_rate=1e-3, bc_min_success=0.8, bc_dagger_rounds=3, bc_dagger_epochs=20,
+          actor_learning_rate=None, critic_learning_rate=None, target_kl=None,
+          critic_warmup_steps=0, validation_guard=False, guard_episodes=1, warm_start=None):
+    if resume and warm_start:
+        raise ValueError("Use either --resume or --warm-start, not both")
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -65,16 +69,29 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
         device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is unavailable in this PyTorch installation")
+    family = (curriculum or {}).get("family", "D")
+    if family != "D" or not level.startswith("D"):
+        raise ValueError("Only diverse D01–D08 training is supported")
+    if curriculum and level[0] != family:
+        raise ValueError("--level must belong to the curriculum family")
+    training_version = 7
+    layout_version = 3
     model = PolicyBundle(algo).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    actor_params = actor_parameters(model)
+    optimizer = torch.optim.Adam([
+        {"params": actor_params, "lr": actor_learning_rate or learning_rate},
+        {"params": model.critic.parameters(), "lr": critic_learning_rate or learning_rate}])
     schedule = Curriculum(**curriculum) if curriculum is not None else None
     start_step = 0
+    if warm_start:
+        initial = torch.load(warm_start, map_location=device, weights_only=False)
+        model.load_state_dict(initial["model"])
     if resume:
         saved = torch.load(resume, map_location=device, weights_only=False)
         previous = saved.get("config", {})
-        if previous.get("training_version") != 5:
+        if previous.get("training_version") != training_version:
             raise ValueError("Start a new run: this checkpoint predates the corrected BC/curriculum pipeline")
-        if previous.get("layout_version") != 2:
+        if previous.get("layout_version") != layout_version:
             raise ValueError("Checkpoint uses the old short layouts; start a new long-route run")
         expected = {"algorithm": algo, "level": level, "gamma": gamma,
                     "observation_mode": observation_mode, "reward_mode": reward_mode}
@@ -90,9 +107,9 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
         start_step = saved["step"]
         random.setstate(saved["python_rng"])
         np.random.set_state(saved["numpy_rng"])
-        torch.set_rng_state(saved["torch_rng"])
+        torch.set_rng_state(saved["torch_rng"].cpu())
         if saved.get("cuda_rng") is not None and torch.cuda.is_available():
-            torch.cuda.set_rng_state_all(saved["cuda_rng"])
+            torch.cuda.set_rng_state_all([state.cpu() for state in saved["cuda_rng"]])
         if schedule is not None:
             schedule.stage = saved["config"].get("curriculum_stage") or 0
     envs = []
@@ -109,29 +126,38 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
             raise ValueError("Resume requires the original number of environments")
         for env, world in zip(envs, saved["worlds"]):
             env.world = world
-            env.level_id = world.level["id"]
+            env.level_id = world.level_id
             env.agents = env.possible_agents[:]
     if resume:
         random.setstate(saved["python_rng"])
         np.random.set_state(saved["numpy_rng"])
-        torch.set_rng_state(saved["torch_rng"])
+        torch.set_rng_state(saved["torch_rng"].cpu())
         if saved.get("cuda_rng") is not None and torch.cuda.is_available():
-            torch.cuda.set_rng_state_all(saved["cuda_rng"])
+            torch.cuda.set_rng_state_all([state.cpu() for state in saved["cuda_rng"]])
     path = Path(checkpoint_dir or f"runs/{algo}/seed_{seed}")
     path.mkdir(parents=True, exist_ok=True)
     log = (path / "train.jsonl").open("a", encoding="utf-8")
     writer = SummaryWriter(path / "tensorboard")
-    if bc_steps and not resume:
+    baseline_rate = None
+    baseline_final_rate = None
+    if (bc_steps or warm_start) and not resume:
         from .behavior_clone import behavior_clone
-        bc_levels = tuple(f"L{i:02d}" for i in range(1, 9)) if schedule else (level,)
+        bc_levels = tuple(f"{family}{i:02d}" for i in range(1, 9)) if schedule else (level,)
         bc_validation = schedule.current_levels() if schedule else (level,)
         def score_bc():
             return float(np.mean([validation_success(model, lvl, seed, validation_episodes,
                                     observation_mode, reward_mode, gamma) for lvl in bc_validation]))
+        def select_bc():
+            # Select the diverse universal warm-start on the whole target suite,
+            # not only the easy first task (which can hide forgotten left turns).
+            selection = tuple(f"D{i:02d}@7" for i in range(1, 9)) if schedule else bc_validation
+            return float(np.mean([validation_success(model, lvl, seed, min(3, validation_episodes),
+                                    observation_mode, reward_mode, gamma) for lvl in selection]))
         bc_stats = behavior_clone(model, optimizer, bc_levels, bc_steps, seed=seed, device=device,
                                   observation_mode=observation_mode, reward_mode=reward_mode,
                                   gamma=gamma, epochs=bc_epochs, minibatch_size=minibatch_size,
-                                  learning_rate=bc_learning_rate, validation_fn=score_bc)
+                                  learning_rate=bc_learning_rate, validation_fn=select_bc,
+                                  dagger_rounds=bc_dagger_rounds, dagger_epochs=bc_dagger_epochs) if not warm_start else {"source": str(warm_start)}
         bc_validation = schedule.current_levels() if schedule else (level,)
         bc_stats["validation_success_rate"] = float(np.mean([
             validation_success(model, lvl, seed, validation_episodes,
@@ -141,8 +167,8 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
         (path / "bc.json").write_text(json.dumps(bc_stats, indent=2), encoding="utf-8")
         save_checkpoint(path / "bc.pt", model, optimizer, 0, seed,
                         {"algorithm": algo, "observation_mode": observation_mode,
-                         "reward_mode": reward_mode, "gamma": gamma, "layout_version": 2,
-                         "training_version": 5, "level": level, "bc_steps": bc_steps,
+                         "reward_mode": reward_mode, "gamma": gamma, "layout_version": layout_version,
+                         "training_version": training_version, "level": level, "bc_steps": bc_steps,
                          "curriculum_stage": schedule.stage if schedule else None}, envs)
         if bc_stats["validation_success_rate"] < bc_min_success:
             log.close()
@@ -150,11 +176,24 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
             for env in envs:
                 env.close()
             raise RuntimeError("BC validation below threshold; saved bc.pt/bc.json. PPO was not started.")
+        baseline_rate = bc_stats["validation_success_rate"]
+        baseline_levels = tuple(f"{family}{i:02d}@7" for i in range(1, 9)) if schedule else (level,)
+        baseline_final_rate = float(np.mean([validation_success(model, lvl, seed, validation_episodes,
+                                   observation_mode, reward_mode, gamma) for lvl in baseline_levels]))
+        baseline_config = {"algorithm": algo, "level": level, "gamma": gamma,
+                           "observation_mode": observation_mode, "reward_mode": reward_mode,
+                           "training_version": training_version, "layout_version": layout_version,
+                           "curriculum_stage": schedule.stage if schedule else None,
+                           "best_success": baseline_final_rate,
+                           "best_stage": len(schedule.stages)-1 if schedule else None,
+                           "selection_levels": baseline_levels, "checkpoint_source": "warm_start" if warm_start else "bc"}
+        save_checkpoint(path / "best.pt", model, optimizer, 0, seed, baseline_config, envs)
     team_steps = start_step
-    best_success = saved["config"].get("best_success", -1.0) if resume else -1.0
-    best_stage = saved["config"].get("best_stage") if resume else None
+    best_success = saved["config"].get("best_success", -1.0) if resume else baseline_final_rate if baseline_final_rate is not None else -1.0
+    best_stage = saved["config"].get("best_stage") if resume else len(schedule.stages)-1 if schedule and baseline_final_rate is not None else None
     running_returns = saved["config"].get("running_returns", [0.0] * num_envs) if resume else [0.0] * num_envs
     last_validation = saved["config"].get("last_validation") if resume else None
+    guard_cache = saved["config"].get("guard_scores", {}) if resume else {}
     try:
         while team_steps < total_steps:
             rows = []
@@ -177,6 +216,7 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                 actions_l, actions_s = al.cpu().tolist(), ash.cpu().tolist()
                 old_values_l, old_values_s = vl.cpu().tolist(), vs.cpu().tolist()
                 log_probs_l, log_probs_s = old_logl.cpu().tolist(), old_logs.cpu().tolist()
+                logits_l, logits_s = dl.logits.cpu().numpy(), ds.logits.cpu().numpy()
                 transitions = []
                 for env_index, env in enumerate(active):
                     _, rewards, terms, truncs, infos = env.step({"light": actions_l[env_index],
@@ -196,6 +236,7 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                                  "os": observations[env_index]["shadow"], "state": states[env_index],
                                  "al": actions_l[env_index], "as": actions_s[env_index],
                                  "logl": log_probs_l[env_index], "logs": log_probs_s[env_index],
+                                 "logits_l": logits_l[env_index], "logits_s": logits_s[env_index],
                                  "vl": old_values_l[env_index], "vs": old_values_s[env_index],
                                  "nvl": next_values_l[env_index], "nvs": next_values_s[env_index],
                                  "reward": rewards["light"], "terminated": terms["light"], "done": done})
@@ -223,11 +264,25 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                     delta = row["reward"] + gamma * nonterminal * row[nv_key] - row[v_key]
                     output[idx] = delta + gamma * gae_lambda * nonterminal * (0 if row["done"] else next_adv[e])
                     next_adv[e] = float(output[idx])
-            data = {key: _tensor([r[key] for r in rows], device) for key in ("ol", "os", "state", "al", "as", "logl", "logs", "vl", "vs")}
+            data = {key: _tensor([r[key] for r in rows], device) for key in ("ol", "os", "state", "al", "as", "logl", "logs", "vl", "vs", "logits_l", "logits_s")}
             advantages = [torch.as_tensor(adv_l, device=device), torch.as_tensor(adv_s, device=device)]
             returns = [advantages[0] + data["vl"], advantages[1] + data["vs"]]
+            raw_adv_mean = float(advantages[0].mean())
+            raw_adv_std = float(advantages[0].std(unbiased=False))
             advantages = [(a - a.mean()) / (a.std(unbiased=False) + 1e-8) for a in advantages]
+            guard_levels = schedule.current_levels() if schedule else (level,)
+            if validation_guard:
+                for task in guard_levels:
+                    if task not in guard_cache:
+                        guard_cache[task] = validation_success(model, task, seed, guard_episodes,
+                                                              observation_mode, reward_mode, gamma)
+            before_update = snapshot_actors(model, optimizer) if validation_guard else None
+            with torch.no_grad():
+                old_value, _ = model.values(data["ol"], data["os"], data["state"])
+                initial_value_error = float(((old_value - returns[0]) ** 2).mean())
             update_stats = []
+            actor_updates = kl_rejections = 0
+            stop_actor = team_steps <= critic_warmup_steps
             for _ in range(epochs):
                 for ids in torch.randperm(len(rows), device=device).split(minibatch_size):
                     losses = []
@@ -250,20 +305,48 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                         update_stats.append((loss.item(), value_loss.item(), entropy.item(), kl.item()))
                     optimizer.zero_grad()
                     loss.backward()
-                    torch.nn.utils.clip_grad_norm_(model.parameters(), 0.5)
+                    if stop_actor:
+                        for p in actor_params:
+                            p.grad = None
+                    for module in (model.light, model.shadow, model.critic):
+                        torch.nn.utils.clip_grad_norm_(module.parameters(), 0.5)
+                    step_snapshot = snapshot_actors(model, optimizer) if target_kl is not None and not stop_actor else None
                     optimizer.step()
+                    if not stop_actor:
+                        measured = policy_kl(model, (data["ol"], data["os"]),
+                                             (data["logits_l"], data["logits_s"]))
+                        if target_kl is not None and max(measured) > target_kl:
+                            restore_actors(model, optimizer, step_snapshot)
+                            kl_rejections += 1
+                            stop_actor = True
+                        else:
+                            actor_updates += 1
+            guard_rejected = False
+            if validation_guard:
+                candidate_scores = {task: validation_success(model, task, seed, guard_episodes,
+                                      observation_mode, reward_mode, gamma) for task in guard_levels}
+                if any(candidate_scores[task] < guard_cache[task] for task in guard_levels):
+                    restore_actors(model, optimizer, before_update)
+                    guard_rejected = True
+                else:
+                    guard_cache.update(candidate_scores)
+            measured_kl = policy_kl(model, (data["ol"], data["os"]),
+                                    (data["logits_l"], data["logits_s"]))
             due = team_steps == total_steps or last_validation is None or team_steps // validation_interval > (team_steps - len(rows)) // validation_interval
             validation_rate = None
             promoted = False
             if due:
                 validation_stage = schedule.stage if schedule else None
                 validation_levels = schedule.current_levels() if schedule else (level,)
-                validation_rate = float(np.mean([
+                validation_scores = {
+                    validation_level:
                     validation_success(model, validation_level, seed, validation_episodes,
                                        observation_mode, reward_mode, gamma)
-                    for validation_level in validation_levels]))
+                    for validation_level in validation_levels}
+                validation_rate = float(np.mean(list(validation_scores.values())))
                 last_validation = validation_rate
-                promoted = schedule.update(validation_rate) if schedule else False
+                promotion_score = min(validation_scores.values())
+                promoted = schedule.update(promotion_score) if schedule else False
             stats = np.asarray(update_stats)
             record = {"team_steps": team_steps, "device": device, "episodes": len(episode_success),
                       "success_rate": float(np.mean(episode_success)) if episode_success else None,
@@ -277,8 +360,16 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                       "observation_mode": observation_mode, "reward_mode": reward_mode,
                       "curriculum_stage": schedule.stage if schedule else None, "promoted": promoted}
             record["validation_levels"] = list(validation_levels) if validation_rate is not None else None
+            record.update({"validation_per_level": validation_scores if validation_rate is not None else None,
+                           "exact_kl_light": measured_kl[0], "exact_kl_shadow": measured_kl[1],
+                           "kl_rejections": kl_rejections, "actor_updates": 0 if guard_rejected else actor_updates,
+                           "attempted_actor_updates": actor_updates,
+                           "guard_rejected": guard_rejected, "guard_scores": guard_cache.copy(),
+                           "critic_warmup": team_steps <= critic_warmup_steps,
+                           "raw_advantage_mean": raw_adv_mean, "raw_advantage_std": raw_adv_std,
+                           "value_error_before_update": initial_value_error})
             record["mean_route_progress"] = float(np.mean([
-                min(1.0, env.world.shadow_x / env.world.level["shadow"]["exit"][0]) for env in envs]))
+                (env.world.route_index - 1) / (len(env.world.level["route"]) - 1) for env in envs]))
             log.write(json.dumps(record) + "\n")
             log.flush()
             print(json.dumps(record), flush=True)
@@ -302,14 +393,18 @@ def train(algo="mappo", level="L01", total_steps=20000, num_envs=4, seed=0,
                     best = False
             else:
                 best = False
-            config = {"algorithm": algo, "layout_version": 2, "training_version": 5,
+            config = {"algorithm": algo, "layout_version": layout_version, "training_version": training_version,
                       "level": level, "gamma": gamma, "gae_lambda": gae_lambda,
                       "device": device, "observation_mode": observation_mode, "bc_steps": bc_steps,
                       "bc_epochs": bc_epochs, "entropy_coef": entropy_coef, "clip_eps": clip_eps,
                       "reward_mode": reward_mode, "curriculum_stage": schedule.stage if schedule else None,
                       "best_success": best_success, "best_stage": best_stage,
                       "running_returns": running_returns,
-                      "last_validation": last_validation}
+                      "last_validation": last_validation, "guard_scores": guard_cache,
+                      "actor_learning_rate": optimizer.param_groups[0]["lr"],
+                      "critic_learning_rate": optimizer.param_groups[1]["lr"],
+                      "target_kl": target_kl, "critic_warmup_steps": critic_warmup_steps,
+                      "validation_guard": validation_guard, "warm_start": str(warm_start) if warm_start else None}
             save_checkpoint(path / "latest.pt", model, optimizer, team_steps, seed, config, envs)
             if best:
                 save_checkpoint(path / "best.pt", model, optimizer, team_steps, seed, config, envs)

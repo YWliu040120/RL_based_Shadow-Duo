@@ -1,0 +1,8 @@
+family: D
+threshold: 0.8
+rehearsal_fraction: 0.2
+stages:
+  - [1]
+  - [2]
+  - [4]
+  - [7]
