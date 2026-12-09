@@ -8,6 +8,55 @@ Shadow Duo 是一个合作型 2D 光影平台游戏。Light 可以左右移动�
 
 项目将游戏建模为 PettingZoo Parallel 多智能体环境，两个角色在每个决策步同时行动。环境支持无窗口训练、规则策略 witness、Behavior Cloning 预热、MAPPO 训练、评估、回放和 MP4 录像。
 
+
+## 当前实现与实际效果
+
+截至 2026-12-09，已完成以下两组长地图实验，并上传模型、训练日志和 MP4。测试均使用模型自主输出的确定性动作，未混入规则动作。
+
+| 实验 | 训练预算 | 最佳模型独立测试结果 |
+| --- | ---: | --- |
+| L01 单关卡 MAPPO v5 | 300 万环境步 | 100 局全部通关；平均 986 步，约 65.7 秒；死亡率、超时率均为 0 |
+| 八关课程 MAPPO v4 | 500 万环境步 | L01–L07 各一次确定性检查均通关；L08 在 20 张测试地图上 20/20 通关 |
+
+以上使用训练种子 0 的模型，测试地图 seed 从 20000 开始。L01–L07 是固定地图，不同 reset seed 不改变其布局；重复运行确定性策略不是独立地图样本。L08 测试使用 seed 20000–20019。当前没有多训练种子统计，也没有验证任意地形或未见机制上的泛化。
+
+课程模型的 `best.pt` 在 2,199,552 步、最终八关阶段保存。最终 `latest.pt` 的八关平均验证成功率降为 67.5%；单关卡最终模型也出现验证下降，因此展示和评估优先使用 `best.pt`。
+
+### 课程 PPO 的实际贡献
+
+使用同一次课程训练的 `bc.pt`（BC + DAgger 后、PPO 前）与 `best.pt`，在同样测试任务上比较：
+
+| 完整关卡 | BC + DAgger 预热模型 | 课程 MAPPO 最佳模型 |
+| --- | --- | --- |
+| L01–L04 | 各一次检查均失败 | 各一次检查均通关 |
+| L05 | 通关，984 步 | 通关，889 步 |
+| L06–L07 | 各一次检查均失败 | 各一次检查均通关 |
+| L08，相同 20 张测试地图 | 0/20 通关 | 20/20 通关，成功局平均 1057.2 步 |
+
+在这次课程实验中，后续 MAPPO 明显提高了完整长路线的通关能力，L05 步数减少约 9.7%。预热记录中的 100% 验证成绩仅针对课程起点的一段 L01，不代表预热模型已经掌握完整八关。
+
+单关卡 L01 v5 实验则不同：预热模型测试 10 局已全部通关、平均 987 步；PPO 最佳模型为 986 步，额外收益很小。两组实验不应混为同一结论。
+
+### 模型与视频
+
+- [L01 v5 模型、日志和回放](runs/long_L01_mappo_v5/seed_0)：[best.pt](runs/long_L01_mappo_v5/seed_0/best.pt)、[通关 MP4，约 65.8 秒](runs/long_L01_mappo_v5/seed_0/mappo_best_L01.mp4)。
+- [八关课程 v4 模型、日志和回放](runs/long_universal_mappo_v4/seed_0)：[best.pt](runs/long_universal_mappo_v4/seed_0/best.pt)。
+
+| 关卡 | 主要机制 | 课程模型录像 |
+| --- | --- | --- |
+| L01 | 基础平台配合 | [MP4，约 62 秒](runs/long_universal_mappo_v4/seed_0/universal_L01.mp4) |
+| L02 | 长缺口影桥 | [MP4，约 64 秒](runs/long_universal_mappo_v4/seed_0/universal_L02.mp4) |
+| L03 | 宝石和压力机关 | [MP4，约 59 秒](runs/long_universal_mappo_v4/seed_0/universal_L03.mp4) |
+| L04 | 双影子平台 | [MP4，约 58 秒](runs/long_universal_mappo_v4/seed_0/universal_L04.mp4) |
+| L05 | 双角色开关与门 | [MP4，约 59 秒](runs/long_universal_mappo_v4/seed_0/universal_L05.mp4) |
+| L06 | 周期门 | [MP4，约 73 秒](runs/long_universal_mappo_v4/seed_0/universal_L06.mp4) |
+| L07 | 移动遮挡物 | [MP4，约 58 秒](runs/long_universal_mappo_v4/seed_0/universal_L07.mp4) |
+| L08 | 随机组合模块 | [MP4，约 59 秒](runs/long_universal_mappo_v4/seed_0/universal_L08.mp4) |
+
+八段课程录像使用同一个最佳模型、地图 seed 20000，均成功通关；视频时长不是所有地图的平均成绩。动作 JSON 位于各视频同一目录。
+
+当前新模型使用 48 维观测，课程 v4 权重为 40 维。评估、演示和录像脚本会自动兼容课程模型的输入维度；旧版权重不支持用当前训练器直接续训。
+
 ## 1. 安装
 
 在仓库根目录运行。已有 `.venv` 时只需执行激活命令。
@@ -19,7 +68,7 @@ pip install 'torch==2.11.0+cu128' --index-url https://download.pytorch.org/whl/c
 pip install -e ".[play,train,dev]"
 ```
 
-本机的 `.venv` 已安装 GPU 版 PyTorch。可用以下命令查看显卡是否被识别：
+如使用 GPU，请安装与本机 CUDA 环境匹配的 PyTorch，并检查显卡是否被识别：
 
 ```bash
 python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
@@ -27,62 +76,52 @@ python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 
 ## 2. 在 GPU 上训练
 
-先用固定 L01 训练 MAPPO。`--total-steps` 指两个角色共同执行动作的环境步数。
+当前推荐配置为 `configs/mappo_bc.yaml`：完整路线 BC → 三轮 DAgger → MAPPO。BC 覆盖 1、2、4、7 段路线，`bc_steps=20000` 是规则示范数下限，按完整 episode 向上取整；DAgger 样本另外累计，采样由模型自主执行，规则策略只标注动作。
+
+BC 使用独立学习率、动作频率加权损失和每个网络独立的梯度裁剪，并按每轮验证成功率选择预热模型。完成后保存 `bc.pt`、`bc.json`；验证未达到 `bc_min_success=0.8` 时停止，不进入 PPO。长任务采用 `gamma=0.999`、`gae_lambda=0.99`。
+
+以下为当前配置的从头训练命令，使用新目录避免覆盖已发布模型。当前训练流程与历史课程 v4 存在差异，不保证逐项复现历史成绩。
 
 ```bash
-python scripts/train.py --algo mappo --config configs/mappo.yaml \
-  --level L01 --total-steps 1000000 --num-envs 16 --seed 0 \
-  --device cuda --output-dir runs/mappo_l01/seed_0
-```
+# 固定 L01
+python scripts/train.py --algo mappo --config configs/mappo_bc.yaml \
+  --level L01 --reward-mode potential --total-steps 3000000 \
+  --num-envs 16 --seed 0 --device cuda \
+  --output-dir runs/new_L01_mappo/seed_0
 
-使用课程学习时，训练从 L01 开始，达到验证阈值后逐步加入后续关卡。下面的命令同时启用潜势奖励；它和上面的固定关卡实验分别保存。
-
-```bash
-python scripts/train.py --algo mappo --config configs/mappo.yaml \
+# 一个覆盖 L01–L08 的课程模型
+python scripts/train.py --algo mappo --config configs/mappo_bc.yaml \
   --curriculum configs/curriculum.yaml --reward-mode potential \
-  --total-steps 1000000 --num-envs 16 --seed 0 --device cuda \
-  --output-dir runs/mappo_curriculum/seed_0
+  --total-steps 5000000 --num-envs 16 --seed 0 --device cuda \
+  --output-dir runs/new_universal_mappo/seed_0
 ```
 
-如果从零训练时出现长期超时，可以先用规则策略的通关 witness 做行为克隆，再进行 MAPPO 微调。建议使用单独的输出目录：
+`--total-steps` 是两个角色共同交互的环境决策步数，续训时表示累计目标，而不是新增步数。续训需保持关卡、奖励、课程、种子、环境数量和训练版本一致。例如续训上面的新 L01 实验：
 
 ```bash
 python scripts/train.py --algo mappo --config configs/mappo_bc.yaml \
-  --level L01 --total-steps 1000000 --num-envs 16 --seed 0 \
-  --device cuda --output-dir runs/mappo_bc_l01/seed_0
+  --level L01 --reward-mode potential --total-steps 4000000 \
+  --num-envs 16 --seed 0 --device cuda \
+  --output-dir runs/new_L01_mappo/seed_0 \
+  --resume runs/new_L01_mappo/seed_0/latest.pt
 ```
 
-该配置先进行完整路线行为克隆，再进行三轮 DAgger 状态纠偏，最后进入 PPO；`bc_steps` 和 `bc_epochs` 只在非续训启动时生效。BC 覆盖每个训练关卡的 1、2、4、7 段路线，`bc_steps=20000` 是规则示范样本数下限，按完整 episode 向上取整；DAgger 样本另外累计。纠偏采样使用模型确定性动作，执行时不混入规则动作，标注来自规则策略。预热完成后保存 `bc.json` 和 `bc.pt`。
-
-BC 使用独立学习率 `bc_learning_rate=0.001`、按动作频率加权的监督损失和每个网络独立的梯度裁剪。`bc.json` 记录每个动作的准确率。预热的独立验证成功率必须达到 `bc_min_success=0.8`，否则保存诊断模型后停止，PPO 不会启动。Actor 的横坐标按当前 960 单位区域归一化，critic 保留全局坐标；此次观测语义更新需要使用新输出目录从头训练。
-
-长路线配置使用 `gamma=0.999`、`gae_lambda=0.99`，延长奖励作用范围。请为此次配置使用 v5 输出目录；旧 v4 checkpoint 不支持续训。预热门槛停止表示诊断模型已保存、学习效果未达标，需要先检查 `bc.json`，不应直接取消门槛运行完整预算。
-
-从已有检查点续训时，保持算法、关卡、奖励、课程配置、种子和环境数量一致。`--total-steps` 是**累计目标步数**，不是额外增加的步数。例如续训上面的固定 L01 实验：
-
-```bash
-python scripts/train.py --algo mappo --config configs/mappo.yaml \
-  --level L01 --total-steps 1000000 --num-envs 16 --seed 0 \
-  --device cuda --output-dir runs/mappo_l01/seed_0 \
-  --resume runs/mappo_l01/seed_0/latest.pt
-```
-
-可用 `--reward-mode dense|sparse|potential` 和 `--observation-mode global|local` 切换实验设置。不同设置请使用不同 `--output-dir`，避免覆盖模型。多种子实验分别使用 `--seed 0` 至 `--seed 4`。
-
-MAPPO 输出 `latest.pt`、按验证通关率选择的 `best.pt`、`train.jsonl` 和 TensorBoard 日志。可以用 `tensorboard --logdir runs` 查看日志。**训练命令和模型保存功能已实现，模型是否学会通关必须通过实际训练和评估确认。**
+单关卡按验证成功率保存 `best.pt`；课程只在最终八关阶段按平均成功率保存它，未晋级时可能只有 `latest.pt`。训练日志为 `train.jsonl`，可运行 `tensorboard --logdir runs` 查看曲线。预热门槛失败时先检查 `bc.json`，不要直接取消门槛继续长训练。
 
 ## 3. 评估与 AI 演示
 
-以下模型命令需要先有对应的检查点：
+以下命令使用已上传的检查点：
 
 ```bash
-python scripts/evaluate.py --checkpoint runs/mappo_l01/seed_0/best.pt \
+python scripts/evaluate.py --checkpoint runs/long_L01_mappo_v5/seed_0/best.pt \
   --level L01 --split test --episodes 100
 
 python scripts/demo.py --level L01
-python scripts/demo.py --level L01 --checkpoint runs/mappo_l01/seed_0/best.pt
+python scripts/demo.py --level L01 --checkpoint runs/long_L01_mappo_v5/seed_0/best.pt
 
-python scripts/record.py --level L04 --output demo.mp4 --save-actions demo.json
+python scripts/record.py --level L04 --seed 20000 \
+  --checkpoint runs/long_universal_mappo_v4/seed_0/best.pt \
+  --output demo.mp4 --save-actions demo.json
 python scripts/record.py --replay demo.json --output replay.mp4
 ```
 
@@ -92,9 +131,16 @@ python scripts/record.py --replay demo.json --output replay.mp4
 
 ```bash
 python scripts/experiment.py --levels L01 L02 L03 L04 L05 L06 L07 L08 \
-  --episodes 100 --seeds 0 1 2 3 4 \
-  --model mappo:0:runs/mappo_l01/seed_0/best.pt \
+  --episodes 100 --seeds 0 \
+  --model mappo:0:runs/long_universal_mappo_v4/seed_0/best.pt \
   --output runs/experiment
+```
+
+```bash
+# 复查课程模型在 L08 上的 20 张测试地图
+python scripts/evaluate.py \
+  --checkpoint runs/long_universal_mappo_v4/seed_0/best.pt \
+  --level L08 --split test --episodes 20 --seed 0
 ```
 
 ## 4. 环境接口
@@ -120,9 +166,4 @@ L01–L08 现在使用 6720×540 的横向地图，由七个协作区域组成�
 
 规则策略在固定关卡的真实仿真通关时间约 66–72 秒，超时上限为 160 秒。视频按 15 FPS 播放同样的仿真时间。观测槽位随 Shadow 所在区域切换，潜势奖励计算整条路线及剩余目标的进度。旧短地图模型需要重新训练，请使用新的输出目录。
 
-```bash
-python scripts/train.py --algo mappo --config configs/mappo_bc.yaml \
-  --curriculum configs/curriculum.yaml --reward-mode potential \
-  --total-steps 5000000 --num-envs 16 --seed 0 --device cuda \
-  --output-dir runs/long_route_mappo/seed_0
-```
+当前固定关卡将各自基础模块重复七次；L08 随机组合模块，测试范围见前文。最近一次包含训练断点检查的全套测试为 29 项通过，可运行 `SHADOW_DUO_TEST_TRAINING=1 pytest -q`。详细接口见 [docs/environment_api.md](docs/environment_api.md)，代码采用 [MIT License](LICENSE)。
