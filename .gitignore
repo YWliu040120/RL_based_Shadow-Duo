@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+runs/
+*.mp4
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store

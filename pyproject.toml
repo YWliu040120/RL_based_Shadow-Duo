@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-duo"
+version = "0.1.0"
+description = "Cooperative light and shadow platformer and multi-agent RL environment"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "gymnasium>=0.29", "pettingzoo>=1.24"]
+
+[project.optional-dependencies]
+play = ["pygame>=2.5", "imageio>=2.30", "imageio-ffmpeg>=0.4"]
+train = ["torch>=2.1", "PyYAML>=6", "tensorboard>=2.14", "matplotlib>=3.8"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
