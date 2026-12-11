@@ -1,0 +1,3312 @@
+{
+  "version": 1,
+  "level": "D12",
+  "seed": 20000,
+  "actions": [
+    {
+      "light": 5,
+      "shadow": 4
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 0
+    },
+    {
+      "light": 8,
+      "shadow": 4
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 4
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 8,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 4
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 2
+    },
+    {
+      "light": 8,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 5,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 4,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 4
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 6,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 4,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 4
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    },
+    {
+      "light": 7,
+      "shadow": 2
+    }
+  ],
+  "final_snapshot": "[4580.0, 0.03490659, 4596.0, 704, 0.0, \"solid\", [\"Gem1000_740\", \"Gem1400_740\", \"Gem1800_740\", \"Gem2200_740\", \"Gem2600_740\", \"Gem3000_740\", \"Gem3400_740\", \"Gem3800_740\", \"Gem4200_740\", \"Gem4600_740\"], [], 826, 3302, false, true, 11, 64.144003, [], null, [\"N1\", \"N2\", \"N3\", \"N4\", \"N5\", \"N6\", \"N7\", \"N8\", \"N9\", \"N10\"], 1.0, 225.721448, 189.865451, 45.0]"
+}

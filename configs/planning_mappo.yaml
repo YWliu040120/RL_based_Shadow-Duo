@@ -1,0 +1,24 @@
+# D12-D14: 192-dimensional public energy and route-graph observations.
+# Pass --observation-mode planning and start with a new output directory.
+rollout_steps: 256
+epochs: 4
+minibatch_size: 512
+gamma: 0.999
+gae_lambda: 0.99
+learning_rate: 0.0001
+actor_learning_rate: 0.000005
+critic_learning_rate: 0.0003
+target_kl: 0.003
+critic_warmup_steps: 16384
+validation_guard: true
+guard_episodes: 1
+validation_interval: 32768
+validation_episodes: 10
+bc_steps: 40000
+bc_epochs: 100
+bc_learning_rate: 0.001
+bc_min_success: 0.8
+bc_dagger_rounds: 3
+bc_dagger_epochs: 20
+entropy_coef: 0.0001
+clip_eps: 0.1

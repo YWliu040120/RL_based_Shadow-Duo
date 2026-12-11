@@ -1,0 +1,18 @@
+{
+  "level": "D09",
+  "checkpoint": "latest.pt",
+  "checkpoint_sha256": "69da959de360ebd6a635272cdb9a5bfa402b52f33647cc4aeae82c6ae78e1b39",
+  "checkpoint_step": 8000000,
+  "seed": 20000,
+  "policy": "deterministic argmax; no scripted actions",
+  "success": true,
+  "death": false,
+  "steps": 798,
+  "frames": 799,
+  "fps": 15,
+  "expected_duration_s": 53.266666666666666,
+  "video": "universal_latest_D09.mp4",
+  "actions": "universal_latest_D09.json",
+  "gem_count": 16,
+  "replay_verified": true
+}

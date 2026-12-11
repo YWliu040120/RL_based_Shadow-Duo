@@ -1,0 +1,212 @@
+{
+  "levels": [
+    "D12",
+    "D13",
+    "D14"
+  ],
+  "episodes": 186,
+  "transitions": 203022,
+  "requested_transitions": 40000,
+  "witnesses": [
+    {
+      "level": "D12@1",
+      "episodes": 36,
+      "transitions": 3348
+    },
+    {
+      "level": "D13@1",
+      "episodes": 20,
+      "transitions": 3420
+    },
+    {
+      "level": "D14@1",
+      "episodes": 18,
+      "transitions": 3498
+    },
+    {
+      "level": "D12@2",
+      "episodes": 20,
+      "transitions": 3480
+    },
+    {
+      "level": "D13@2",
+      "episodes": 8,
+      "transitions": 3640
+    },
+    {
+      "level": "D14@2",
+      "episodes": 8,
+      "transitions": 3616
+    },
+    {
+      "level": "D12@4",
+      "episodes": 10,
+      "transitions": 3490
+    },
+    {
+      "level": "D13@4",
+      "episodes": 4,
+      "transitions": 3648
+    },
+    {
+      "level": "D14@4",
+      "episodes": 4,
+      "transitions": 3599
+    },
+    {
+      "level": "D12@7",
+      "episodes": 4,
+      "transitions": 3460
+    },
+    {
+      "level": "D13@7",
+      "episodes": 4,
+      "transitions": 4336
+    },
+    {
+      "level": "D14@7",
+      "episodes": 3,
+      "transitions": 3353
+    }
+  ],
+  "dagger_rounds": 3,
+  "learning_rate": 0.001,
+  "policy_loss": 2.1548517447228352,
+  "value_loss": 14.387320537153103,
+  "action_accuracy": {
+    "light": {
+      "0": 0.7940410375595093,
+      "1": 0.8701507449150085,
+      "2": 0.8181034326553345,
+      "3": 0.5442177057266235,
+      "4": 0.9962318539619446,
+      "5": 1.0,
+      "6": 0.47875022888183594,
+      "7": 0.9706494808197021,
+      "8": 0.9996871948242188
+    },
+    "shadow": {
+      "0": 0.5838995575904846,
+      "2": 0.9786962270736694,
+      "4": 0.9119678735733032,
+      "5": 1.0
+    }
+  },
+  "selected_round": 2,
+  "round_validations": [
+    {
+      "round": 0,
+      "transitions": 42888,
+      "entrance_per_level": {
+        "D12@1": 1.0,
+        "D13@1": 1.0,
+        "D14@1": 0.6
+      },
+      "entrance_mean_success": 0.8666666666666667,
+      "entrance_min_success": 0.6,
+      "entrance_passed": false,
+      "final_per_level": {
+        "D12@7": 0.0,
+        "D13@7": 0.0,
+        "D14@7": 0.0
+      },
+      "final_mean_success": 0.0,
+      "improved": true,
+      "fit_tail_policy_loss": 0.05433524504303932,
+      "fit_tail_value_loss": 0.007484499195124954,
+      "selected": false
+    },
+    {
+      "round": 1,
+      "transitions": 104344,
+      "entrance_per_level": {
+        "D12@1": 1.0,
+        "D13@1": 0.0,
+        "D14@1": 0.8
+      },
+      "entrance_mean_success": 0.6,
+      "entrance_min_success": 0.0,
+      "entrance_passed": false,
+      "final_per_level": {
+        "D12@7": 1.0,
+        "D13@7": 0.0,
+        "D14@7": 0.0
+      },
+      "final_mean_success": 0.3333333333333333,
+      "improved": false,
+      "fit_tail_policy_loss": 0.023737875334918498,
+      "fit_tail_value_loss": 3.199299147129059,
+      "selected": false
+    },
+    {
+      "round": 2,
+      "transitions": 153110,
+      "entrance_per_level": {
+        "D12@1": 1.0,
+        "D13@1": 1.0,
+        "D14@1": 0.8
+      },
+      "entrance_mean_success": 0.9333333333333332,
+      "entrance_min_success": 0.8,
+      "entrance_passed": true,
+      "final_per_level": {
+        "D12@7": 1.0,
+        "D13@7": 0.0,
+        "D14@7": 0.0
+      },
+      "final_mean_success": 0.3333333333333333,
+      "improved": true,
+      "fit_tail_policy_loss": 0.011447710497304798,
+      "fit_tail_value_loss": 3.365012761801481,
+      "selected": true
+    },
+    {
+      "round": 3,
+      "transitions": 203022,
+      "entrance_per_level": {
+        "D12@1": 1.0,
+        "D13@1": 1.0,
+        "D14@1": 0.6
+      },
+      "entrance_mean_success": 0.8666666666666667,
+      "entrance_min_success": 0.6,
+      "entrance_passed": false,
+      "final_per_level": {
+        "D12@7": 0.0,
+        "D13@7": 0.0,
+        "D14@7": 0.0
+      },
+      "final_mean_success": 0.0,
+      "improved": false,
+      "fit_tail_policy_loss": 0.011393433497287333,
+      "fit_tail_value_loss": 3.0884024608135223,
+      "selected": false
+    }
+  ],
+  "round_validation_success": [
+    0.0,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.0
+  ],
+  "round_entrance_success": [
+    0.8666666666666667,
+    0.6,
+    0.9333333333333332,
+    0.8666666666666667
+  ],
+  "selection_rule": "entrance_minimum_then_final_mean",
+  "diagnostic_dataset": "all_collected_witness_and_dagger_transitions",
+  "diagnostic_round": 2,
+  "last_fit_policy_loss": 0.011393433497287333,
+  "last_fit_value_loss": 3.0884024608135223,
+  "validation_per_level": {
+    "D12@1": 1.0,
+    "D13@1": 1.0,
+    "D14@1": 0.8
+  },
+  "validation_success_rate": 0.9333333333333332,
+  "validation_min_success_rate": 0.8,
+  "gate_threshold": 0.8,
+  "gate_passed": true
+}

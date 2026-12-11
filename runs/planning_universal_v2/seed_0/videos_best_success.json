@@ -1,0 +1,24 @@
+[
+  {
+    "level": "D14",
+    "checkpoint": "best.pt",
+    "checkpoint_sha256": "2b36c6aa231dac3a38d961fec309627a4c844b76140765a65ffd485685f35d1f",
+    "checkpoint_step": 8945664,
+    "seed": 20001,
+    "policy": "deterministic argmax; no scripted actions",
+    "success": true,
+    "death": false,
+    "steps": 1198,
+    "frames": 1199,
+    "fps": 15.0,
+    "duration_seconds": 79.93,
+    "resolution": [
+      960,
+      540
+    ],
+    "video": "universal_best_D14_success.mp4",
+    "actions": "universal_best_D14_success.json",
+    "replay_verified": true,
+    "selection": "first successful test seed; illustrative sample"
+  }
+]

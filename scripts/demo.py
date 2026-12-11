@@ -21,7 +21,7 @@ def main():
 
     model = load_policy(args.checkpoint) if args.checkpoint else None
     pygame.init()
-    observation_mode = getattr(model, "checkpoint_config", {}).get("observation_mode", "global") if model else "global"
+    observation_mode = getattr(model, "checkpoint_config", {}).get("observation_mode", "global") if model else None
     env = ShadowDuoParallelEnv(args.level, render_mode="human", observation_mode=observation_mode)
     obs, _ = env.reset(seed=args.seed)
     clock = pygame.time.Clock()

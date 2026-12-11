@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--warm-start", help="Load weights only, then start a new optimizer and validation baseline")
     parser.add_argument("--output-dir", help="Run directory; use separate directories for reward/observation experiments")
     parser.add_argument("--curriculum", help="YAML curriculum configuration")
-    parser.add_argument("--observation-mode", choices=["global"], default="global")
+    parser.add_argument("--observation-mode", choices=["global", "mechanics", "planning"], default="global")
     parser.add_argument("--reward-mode", choices=["dense", "sparse", "potential"], default="potential")
     parser.add_argument("--bc-steps", type=int,
                         help="Behavior-clone the scripted witness for this many transitions before PPO")

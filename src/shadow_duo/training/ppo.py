@@ -71,17 +71,21 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
         raise RuntimeError("CUDA was requested but is unavailable in this PyTorch installation")
     family = (curriculum or {}).get("family", "D")
     if family != "D" or not level.startswith("D"):
-        raise ValueError("Only diverse D01–D08 training is supported")
+        raise ValueError("Only diverse D01–D14 training is supported")
     if curriculum and level[0] != family:
         raise ValueError("--level must belong to the curriculum family")
-    training_version = 7
-    layout_version = 3
-    model = PolicyBundle(algo).to(device)
+    training_version = {"global":7,"mechanics":8,"planning":9}[observation_mode]
+    layout_version = {"global":3,"mechanics":4,"planning":5}[observation_mode]
+    model = PolicyBundle(algo, observation_dim={"global":96,"mechanics":128,"planning":192}[observation_mode]).to(device)
     actor_params = actor_parameters(model)
     optimizer = torch.optim.Adam([
         {"params": actor_params, "lr": actor_learning_rate or learning_rate},
         {"params": model.critic.parameters(), "lr": critic_learning_rate or learning_rate}])
     schedule = Curriculum(**curriculum) if curriculum is not None else None
+    if schedule and observation_mode not in ("mechanics","planning") and any(name in ("D09", "D10", "D11") for name in schedule.levels):
+        raise ValueError("Stage-one curriculum requires --observation-mode mechanics")
+    if schedule and observation_mode != "planning" and any(name in ("D12","D13","D14") for name in schedule.levels):
+        raise ValueError("Stage-two curriculum requires --observation-mode planning")
     start_step = 0
     if warm_start:
         initial = torch.load(warm_start, map_location=device, weights_only=False)
@@ -89,6 +93,8 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
     if resume:
         saved = torch.load(resume, map_location=device, weights_only=False)
         previous = saved.get("config", {})
+        if previous.get("bc_gate_passed") is False:
+            raise ValueError("This BC checkpoint failed entrance validation; start a new BC run instead of --resume")
         if previous.get("training_version") != training_version:
             raise ValueError("Start a new run: this checkpoint predates the corrected BC/curriculum pipeline")
         if previous.get("layout_version") != layout_version:
@@ -100,6 +106,8 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
                 raise ValueError(f"Resume setting {key} differs from checkpoint")
         if (previous.get("curriculum_stage") is not None) != (schedule is not None):
             raise ValueError("Resume curriculum setting differs from checkpoint")
+        if previous.get("curriculum_spec", curriculum) != curriculum:
+            raise ValueError("Resume curriculum configuration differs from checkpoint")
         if saved.get("seed") != seed:
             raise ValueError("Resume seed differs from checkpoint")
         model.load_state_dict(saved["model"])
@@ -126,6 +134,8 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
             raise ValueError("Resume requires the original number of environments")
         for env, world in zip(envs, saved["worlds"]):
             env.world = world
+            if not hasattr(world, "moving_platforms"):
+                world.moving_platforms = world._moving_platforms()
             env.level_id = world.level_id
             env.agents = env.possible_agents[:]
     if resume:
@@ -142,42 +152,49 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
     baseline_final_rate = None
     if (bc_steps or warm_start) and not resume:
         from .behavior_clone import behavior_clone
-        bc_levels = tuple(f"{family}{i:02d}" for i in range(1, 9)) if schedule else (level,)
+        bc_levels = tuple(schedule.levels) if schedule else (level,)
         bc_validation = schedule.current_levels() if schedule else (level,)
         def score_bc():
-            return float(np.mean([validation_success(model, lvl, seed, validation_episodes,
-                                    observation_mode, reward_mode, gamma) for lvl in bc_validation]))
+            return {lvl: validation_success(model, lvl, seed, validation_episodes,
+                    observation_mode, reward_mode, gamma) for lvl in bc_validation}
         def select_bc():
-            # Select the diverse universal warm-start on the whole target suite,
-            # not only the easy first task (which can hide forgotten left turns).
-            selection = tuple(f"D{i:02d}@7" for i in range(1, 9)) if schedule else bc_validation
-            return float(np.mean([validation_success(model, lvl, seed, min(3, validation_episodes),
-                                    observation_mode, reward_mode, gamma) for lvl in selection]))
+            # Full-suite competence breaks ties among entrance-qualified models.
+            selection = schedule.final_levels() if schedule else bc_validation
+            return {lvl: validation_success(model, lvl, seed, min(3, validation_episodes),
+                    observation_mode, reward_mode, gamma) for lvl in selection}
         bc_stats = behavior_clone(model, optimizer, bc_levels, bc_steps, seed=seed, device=device,
                                   observation_mode=observation_mode, reward_mode=reward_mode,
                                   gamma=gamma, epochs=bc_epochs, minibatch_size=minibatch_size,
                                   learning_rate=bc_learning_rate, validation_fn=select_bc,
+                                  entrance_validation_fn=score_bc, min_success=bc_min_success,
                                   dagger_rounds=bc_dagger_rounds, dagger_epochs=bc_dagger_epochs) if not warm_start else {"source": str(warm_start)}
         bc_validation = schedule.current_levels() if schedule else (level,)
-        bc_stats["validation_success_rate"] = float(np.mean([
-            validation_success(model, lvl, seed, validation_episodes,
-                               observation_mode, reward_mode, gamma)
-            for lvl in bc_validation]))
+        bc_stats["validation_per_level"] = score_bc()
+        bc_stats["validation_success_rate"] = float(np.mean(list(bc_stats["validation_per_level"].values())))
+        bc_stats["validation_min_success_rate"] = min(bc_stats["validation_per_level"].values())
+        bc_stats["gate_threshold"] = bc_min_success
+        bc_stats["gate_passed"] = bc_stats["validation_min_success_rate"] >= bc_min_success
         print(json.dumps({"event": "behavior_clone", **bc_stats}), flush=True)
         (path / "bc.json").write_text(json.dumps(bc_stats, indent=2), encoding="utf-8")
         save_checkpoint(path / "bc.pt", model, optimizer, 0, seed,
                         {"algorithm": algo, "observation_mode": observation_mode,
                          "reward_mode": reward_mode, "gamma": gamma, "layout_version": layout_version,
                          "training_version": training_version, "level": level, "bc_steps": bc_steps,
+                         "bc_selected_round": bc_stats.get("selected_round"),
+                         "bc_validation_per_level": bc_stats["validation_per_level"],
+                         "bc_gate_passed": bc_stats["gate_passed"],
                          "curriculum_stage": schedule.stage if schedule else None}, envs)
-        if bc_stats["validation_success_rate"] < bc_min_success:
+        if not bc_stats["gate_passed"]:
             log.close()
             writer.close()
             for env in envs:
                 env.close()
-            raise RuntimeError("BC validation below threshold; saved bc.pt/bc.json. PPO was not started.")
+            failed = {lvl: rate for lvl, rate in bc_stats["validation_per_level"].items() if rate < bc_min_success}
+            raise RuntimeError(f"BC validation below {bc_min_success:.0%} per-level threshold: {failed}; "
+                               f"selected round {bc_stats.get('selected_round')}; "
+                               "saved bc.pt/bc.json. PPO was not started.")
         baseline_rate = bc_stats["validation_success_rate"]
-        baseline_levels = tuple(f"{family}{i:02d}@7" for i in range(1, 9)) if schedule else (level,)
+        baseline_levels = schedule.final_levels() if schedule else (level,)
         baseline_final_rate = float(np.mean([validation_success(model, lvl, seed, validation_episodes,
                                    observation_mode, reward_mode, gamma) for lvl in baseline_levels]))
         baseline_config = {"algorithm": algo, "level": level, "gamma": gamma,
@@ -186,7 +203,8 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
                            "curriculum_stage": schedule.stage if schedule else None,
                            "best_success": baseline_final_rate,
                            "best_stage": len(schedule.stages)-1 if schedule else None,
-                           "selection_levels": baseline_levels, "checkpoint_source": "warm_start" if warm_start else "bc"}
+                           "selection_levels": baseline_levels, "curriculum_spec": curriculum,
+                           "checkpoint_source": "warm_start" if warm_start else "bc"}
         save_checkpoint(path / "best.pt", model, optimizer, 0, seed, baseline_config, envs)
     team_steps = start_step
     best_success = saved["config"].get("best_success", -1.0) if resume else baseline_final_rate if baseline_final_rate is not None else -1.0
@@ -369,7 +387,7 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
                            "raw_advantage_mean": raw_adv_mean, "raw_advantage_std": raw_adv_std,
                            "value_error_before_update": initial_value_error})
             record["mean_route_progress"] = float(np.mean([
-                (env.world.route_index - 1) / (len(env.world.level["route"]) - 1) for env in envs]))
+                env.world.route_progress() for env in envs]))
             log.write(json.dumps(record) + "\n")
             log.flush()
             print(json.dumps(record), flush=True)
@@ -394,6 +412,7 @@ def train(algo="mappo", level="D01", total_steps=20000, num_envs=4, seed=0,
             else:
                 best = False
             config = {"algorithm": algo, "layout_version": layout_version, "training_version": training_version,
+                      "curriculum_spec": curriculum,
                       "level": level, "gamma": gamma, "gae_lambda": gae_lambda,
                       "device": device, "observation_mode": observation_mode, "bc_steps": bc_steps,
                       "bc_epochs": bc_epochs, "entropy_coef": entropy_coef, "clip_eps": clip_eps,

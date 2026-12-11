@@ -51,3 +51,39 @@ def diverse_vector(w, agent):
                    float(w.success), float(w.dead), len(route)/32,
                    float(abs(w.light_x-node["light_target"]) <= 20)])
     return np.clip(np.asarray(values, dtype=np.float32), -1, 1)
+
+
+def mechanics_vector(w, agent):
+    """96 baseline features plus 32 public features for stage-one mechanics."""
+    route = w.level["route"]
+    node = route[min(w.route_index, len(route)-1)]
+    sx, feet = w.shadow_x, w.shadow_y+w.height
+    moving_id = node.get("moving_platform")
+    p = w.moving_platforms.get(moving_id)
+    spec = next((p for p in w.level.get("moving_platforms", []) if p["id"] == moving_id), None)
+    phase = (2*np.pi*w.physics_tick/spec["period"]+spec.get("phase", 0)) if spec else 0.
+    bridge = w.platforms.get(node["receiver"])
+    values = [float(node.get("dynamic_bridge", False)), float(p is not None),
+              ((p[0]+p[1])/2-sx)/512 if p else 0., (p[2]-feet)/256 if p else 0.,
+              (p[1]-p[0])/256 if p else 0., w.platform_velocity(moving_id)/180 if p else 0.,
+              np.sin(phase) if p else 0., np.cos(phase) if p else 0.,
+              float(w.support == moving_id and moving_id is not None),
+              (bridge[0]-sx)/256 if bridge else 0., (bridge[1]-sx)/256 if bridge else 0.,
+              float(bridge is not None)]
+    gates = sorted((g for g in w.level["gates"] if g.get("agent") == "light"),
+                   key=lambda g: abs(g["x"]-w.light_x))[:2]
+    for gate in gates:
+        values.extend([(gate["x"]-w.light_x)/512, float(w.gate_open(gate)), 1.,
+                       float(all(s in w.completed_switches for s in gate["requires"]))])
+    values += [0.]*(20-len(values))
+    switch = next((s for s in w.level["switches"] if s["id"] == node.get("unlock_switch")), None)
+    values.extend([(switch["position"][0]-sx)/512 if switch else 0.,
+                   (switch["position"][1]-feet)/256 if switch else 0.,
+                   float(switch is not None), float(switch is not None and switch["id"] in w.completed_switches)])
+    values.extend([(node["gap"][0]-w.light_x)/512, (node["gap"][1]-w.light_x)/512,
+                   (node["position"][0]-w.light_x)/512, float(w.level.get("mechanics_version", 0)),
+                   float(w.support in w.platforms), float(w.support == "solid"),
+                   w.config["light_speed"]/w.config["shadow_speed"],
+                   float(w.route_index >= len(route))])
+    extra = np.clip(np.asarray(values, dtype=np.float32), -1, 1)
+    return np.concatenate((diverse_vector(w, agent), extra))

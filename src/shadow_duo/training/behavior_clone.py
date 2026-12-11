@@ -15,7 +15,7 @@ def collect_witness(levels, steps, seed, observation_mode, reward_mode, reward_g
     """Record transitions labeled by the scripted policy.
 
     With policy=None the scripted policy also acts (clean witness). Otherwise the
-    model acts (sampled actions) while the scripted policy only labels the visited
+    model acts (argmax actions) while the scripted policy only labels the visited
     states, so compounding errors are corrected where they actually occur (DAgger).
     """
     data = {key: [] for key in ("ol", "os", "state", "al", "as", "ret")}
@@ -89,10 +89,54 @@ def _fit(model, optimizer, tensors, epochs, minibatch_size):
     return stats
 
 
+def _validation_scores(result):
+    """Accept per-level callbacks and the original scalar validation API."""
+    if isinstance(result, dict):
+        if not result:
+            raise ValueError("BC validation must include at least one level")
+        return {str(level): float(score) for level, score in result.items()}
+    return {"aggregate": float(result)}
+
+
+def _diagnostics(model, packed, minibatch_size):
+    """Measure the restored model on the entire final aggregated dataset."""
+    accuracy = {}
+    policy_loss = 0.0
+    count = len(packed["al"])
+    with torch.no_grad():
+        for name, actor, obs_key, act_key, size in (
+                ("light", model.light, "ol", "al", 9),
+                ("shadow", model.shadow, "os", "as", 6)):
+            labels = packed[act_key]
+            counts = torch.bincount(labels, minlength=size).float()
+            weights = counts.clamp_min(1).reciprocal()
+            loss_sum = weight_sum = 0.0
+            correct = torch.zeros(size, device=labels.device)
+            for start in range(0, count, minibatch_size):
+                batch_labels = labels[start:start+minibatch_size]
+                logits = actor(packed[obs_key][start:start+minibatch_size])
+                weight = weights[batch_labels]
+                loss_sum += float((-Categorical(logits=logits).log_prob(batch_labels)*weight).sum())
+                weight_sum += float(weight.sum())
+                matches = logits.argmax(-1) == batch_labels
+                correct += torch.bincount(batch_labels[matches], minlength=size)
+            policy_loss += loss_sum / weight_sum
+            accuracy[name] = {str(action): float(correct[action]/counts[action])
+                              for action in range(size) if counts[action] > 0}
+        value_sum = 0.0
+        for start in range(0, count, minibatch_size):
+            end = start+minibatch_size
+            value, _ = model.values(packed["ol"][start:end], packed["os"][start:end],
+                                    packed["state"][start:end])
+            value_sum += float(((value-packed["ret"][start:end])**2).sum())
+    return {"policy_loss": policy_loss, "value_loss": value_sum/count, "action_accuracy": accuracy}
+
+
 def behavior_clone(model, optimizer, levels, steps, seed=0, device="cpu",
                    observation_mode="global", reward_mode="dense", gamma=0.99,
                    epochs=5, minibatch_size=512, learning_rate=1e-3,
-                   dagger_rounds=3, dagger_epochs=20, validation_fn=None):
+                   dagger_rounds=3, dagger_epochs=20, validation_fn=None,
+                   entrance_validation_fn=None, min_success=0.8):
     """Supervised warm-start of both actors (and critics) on witness transitions."""
     data = {key: [] for key in ("ol", "os", "state", "al", "as", "ret")}
     episodes = 0
@@ -124,9 +168,41 @@ def behavior_clone(model, optimizer, levels, steps, seed=0, device="cpu",
     stats += _fit(model, bc_optimizer, packed, epochs, minibatch_size)
     print(json.dumps({"event": "bc_witness_fit", "transitions": len(data["al"]),
                       "epochs": epochs}), flush=True)
-    best_score = validation_fn() if validation_fn is not None else -1.0
-    best_model = copy.deepcopy(model.state_dict())
-    validation_scores = [best_score] if validation_fn is not None else []
+    best_key = None
+    best_round = None
+    best_model = None
+    validations = []
+
+    def validate(round_index, fit_stats):
+        nonlocal best_key, best_round, best_model
+        entrance = _validation_scores(entrance_validation_fn()) if entrance_validation_fn else {}
+        final = _validation_scores(validation_fn()) if validation_fn else {}
+        entry_min = min(entrance.values()) if entrance else None
+        entry_mean = float(np.mean(list(entrance.values()))) if entrance else None
+        final_mean = float(np.mean(list(final.values()))) if final else None
+        passed = entry_min >= min_success if entrance else True
+        # An admissible candidate always outranks an inadmissible one. If none
+        # passes, retain the most capable entrance policy for useful diagnostics.
+        if entrance:
+            key = ((1, final_mean if final else entry_mean, entry_min, entry_mean) if passed
+                   else (0, entry_min, entry_mean, final_mean if final else -1.0))
+        else:
+            key = (final_mean,) if final else (round_index,)
+        improved = best_key is None or key > best_key
+        if improved:
+            best_key, best_round = key, round_index
+            best_model = copy.deepcopy(model.state_dict())
+        record = {"round": round_index, "transitions": len(data["al"]),
+                  "entrance_per_level": entrance, "entrance_mean_success": entry_mean,
+                  "entrance_min_success": entry_min, "entrance_passed": passed,
+                  "final_per_level": final, "final_mean_success": final_mean,
+                  "improved": improved,
+                  "fit_tail_policy_loss": float(np.mean([s[0] for s in fit_stats[-50:]])) if fit_stats else None,
+                  "fit_tail_value_loss": float(np.mean([s[1] for s in fit_stats[-50:]])) if fit_stats else None}
+        validations.append(record)
+        print(json.dumps({"event": "bc_validation", **record, "selected_round": best_round}), flush=True)
+
+    validate(0, stats)
     for round_index in range(dagger_rounds):
         for count in stages:
             more, extra = collect_witness(
@@ -137,28 +213,23 @@ def behavior_clone(model, optimizer, levels, steps, seed=0, device="cpu",
                 data[key].extend(more[key])
             episodes += extra
         packed = tensors()
-        stats += _fit(model, bc_optimizer, packed, dagger_epochs, minibatch_size)
+        stats = _fit(model, bc_optimizer, packed, dagger_epochs, minibatch_size)
         print(json.dumps({"event": "bc_dagger_fit", "round": round_index + 1,
                           "transitions": len(data["al"]), "epochs": dagger_epochs}), flush=True)
-        if validation_fn is not None:
-            score = validation_fn()
-            validation_scores.append(score)
-            if score > best_score:
-                best_score = score
-                best_model = copy.deepcopy(model.state_dict())
-    if validation_fn is not None:
-        model.load_state_dict(best_model)
-    accuracy = {}
-    with torch.no_grad():
-        for name, actor, obs, act in (("light", model.light, "ol", "al"),
-                                      ("shadow", model.shadow, "os", "as")):
-            predictions = torch.cat([actor(batch).argmax(-1)
-                                     for batch in packed[obs].split(minibatch_size)])
-            accuracy[name] = {str(int(action)): float((predictions[packed[act] == action] == action).float().mean())
-                              for action in packed[act].unique()}
+        validate(round_index+1, stats)
+    model.load_state_dict(best_model)
+    diagnostics = _diagnostics(model, packed, minibatch_size)
+    for record in validations:
+        record["selected"] = record["round"] == best_round
     return {"levels": list(levels), "episodes": episodes, "transitions": len(data["al"]),
             "requested_transitions": steps, "witnesses": witness_steps, "dagger_rounds": dagger_rounds,
-            "learning_rate": learning_rate, "action_accuracy": accuracy,
-            "round_validation_success": validation_scores,
-            "policy_loss": float(np.mean([s[0] for s in stats[-50:]])),
-            "value_loss": float(np.mean([s[1] for s in stats[-50:]]))}
+            "learning_rate": learning_rate, **diagnostics,
+            "selected_round": best_round, "round_validations": validations,
+            "round_validation_success": [r["final_mean_success"] for r in validations] if validation_fn else [],
+            "round_entrance_success": [r["entrance_mean_success"] for r in validations] if entrance_validation_fn else [],
+            "selection_rule": ("entrance_minimum_then_final_mean" if entrance_validation_fn
+                               else "final_mean" if validation_fn else "last_round"),
+            "diagnostic_dataset": "all_collected_witness_and_dagger_transitions",
+            "diagnostic_round": best_round,
+            "last_fit_policy_loss": float(np.mean([s[0] for s in stats[-50:]])) if stats else None,
+            "last_fit_value_loss": float(np.mean([s[1] for s in stats[-50:]])) if stats else None}

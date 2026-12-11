@@ -1,0 +1,59 @@
+{
+  "protocol": "Fixed full D09-D11 layouts and fixed initial shuttle phases. Reset seeds do not create unseen layouts; 100 repeats assess deterministic reproducibility. One training seed only.",
+  "episodes_per_level": 100,
+  "comparisons": [
+    {
+      "level": "D09",
+      "bc_success_rate": 1.0,
+      "best_success_rate": 1.0,
+      "latest_success_rate": 1.0,
+      "bc_completion_steps": 851.0,
+      "best_completion_steps": 850.0,
+      "latest_completion_steps": 798.0,
+      "bc_timeout_rate": 0.0,
+      "bc_death_rate": 0.0
+    },
+    {
+      "level": "D10",
+      "bc_success_rate": 1.0,
+      "best_success_rate": 1.0,
+      "latest_success_rate": 1.0,
+      "bc_completion_steps": 962.0,
+      "best_completion_steps": 997.0,
+      "latest_completion_steps": 894.0,
+      "bc_timeout_rate": 0.0,
+      "bc_death_rate": 0.0
+    },
+    {
+      "level": "D11",
+      "bc_success_rate": 0.0,
+      "best_success_rate": 1.0,
+      "latest_success_rate": 1.0,
+      "bc_completion_steps": null,
+      "best_completion_steps": 1047.0,
+      "latest_completion_steps": 1023.0,
+      "bc_timeout_rate": 1.0,
+      "bc_death_rate": 0.0
+    }
+  ],
+  "macro_success": {
+    "bc": 0.6666666666666666,
+    "best": 1.0,
+    "latest": 1.0
+  },
+  "bc_D11_first_test_seed_failure": {
+    "seed": 20000,
+    "steps": 3600,
+    "dead": false,
+    "route_index": 5,
+    "total_targets": 12,
+    "light_x": 1936.0,
+    "shadow_x": 2161.623367,
+    "note": "Shadow reached the island but the pair did not jointly confirm checkpoint 5."
+  },
+  "notes": [
+    "BC includes DAgger; PPO is compared with this saved warm-start.",
+    "Best selection uses success rate only; equal-success faster policies do not overwrite best.pt.",
+    "Both best and latest solve D11; latest is faster on all three tested fixed tasks."
+  ]
+}

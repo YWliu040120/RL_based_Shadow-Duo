@@ -1,0 +1,278 @@
+[
+  {
+    "step": 500,
+    "light_x": 1768.0,
+    "shadow_x": 1634.933333333333,
+    "shadow_y": 744,
+    "energy": 62.82255555555497,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 1000,
+    "light_x": 1768.0,
+    "shadow_x": 1670.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 1500,
+    "light_x": 1768.0,
+    "shadow_x": 1670.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 2000,
+    "light_x": 1768.0,
+    "shadow_x": 1670.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 2500,
+    "light_x": 1768.0,
+    "shadow_x": 1682.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 3000,
+    "light_x": 1768.0,
+    "shadow_x": 1682.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 3500,
+    "light_x": 1768.0,
+    "shadow_x": 1682.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 4000,
+    "light_x": 1768.0,
+    "shadow_x": 1682.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 4500,
+    "light_x": 1768.0,
+    "shadow_x": 1694.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 5000,
+    "light_x": 1776.0,
+    "shadow_x": 1706.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 5500,
+    "light_x": 1776.0,
+    "shadow_x": 1706.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  },
+  {
+    "step": 6000,
+    "light_x": 1776.0,
+    "shadow_x": 1718.933333333333,
+    "shadow_y": 744,
+    "energy": 0.0,
+    "route_index": 9,
+    "target": [
+      1640,
+      780
+    ],
+    "control_x": 1770.0,
+    "light_target": 1640,
+    "actions": {
+      "light": 4,
+      "shadow": 2
+    },
+    "visited": [
+      "N1",
+      "N2",
+      "N8"
+    ]
+  }
+]

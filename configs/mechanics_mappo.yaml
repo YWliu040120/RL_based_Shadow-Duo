@@ -1,0 +1,21 @@
+# D09-D11. Use --observation-mode mechanics; train fresh (128 input features).
+rollout_steps: 256
+epochs: 4
+minibatch_size: 512
+gamma: 0.999
+gae_lambda: 0.99
+learning_rate: 0.0001
+actor_learning_rate: 0.000005
+critic_learning_rate: 0.0003
+target_kl: 0.003
+critic_warmup_steps: 16384
+validation_guard: true
+guard_episodes: 1
+validation_interval: 16384
+validation_episodes: 10
+bc_steps: 30000
+bc_epochs: 100
+bc_learning_rate: 0.001
+bc_min_success: 0.8
+entropy_coef: 0.0001
+clip_eps: 0.1

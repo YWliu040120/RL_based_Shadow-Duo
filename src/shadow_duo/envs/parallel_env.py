@@ -14,10 +14,19 @@ class ShadowDuoParallelEnv(ParallelEnv):
 
     OBS_DIM = 96
 
-    def __init__(self, level_id="D01", render_mode=None, observation_mode="global",
+    def __init__(self, level_id="D01", render_mode=None, observation_mode=None,
                  reward_mode="dense", reward_gamma=0.99):
-        if observation_mode != "global" or reward_mode not in ("dense", "sparse", "potential"):
-            raise ValueError("Only global observations and dense/sparse/potential rewards are supported")
+        from shadow_duo.game.mechanics_levels import MECHANICS_LEVELS
+        from shadow_duo.game.planning_levels import PLANNING_LEVELS
+        if observation_mode is None:
+            observation_mode = "planning" if level_id.split("@")[0] in PLANNING_LEVELS else "mechanics" if level_id.split("@")[0] in MECHANICS_LEVELS else "global"
+        if observation_mode not in ("global", "mechanics", "planning") or reward_mode not in ("dense", "sparse", "potential"):
+            raise ValueError("Only global/mechanics/planning observations and dense/sparse/potential rewards are supported")
+        if level_id.split("@")[0] in MECHANICS_LEVELS and observation_mode not in ("mechanics","planning"):
+            raise ValueError("D09–D11 require --observation-mode mechanics (128 features)")
+        if level_id.split("@")[0] in PLANNING_LEVELS and observation_mode != "planning":
+            raise ValueError("D12–D14 require --observation-mode planning (192 features)")
+        self.OBS_DIM = {"global":96,"mechanics":128,"planning":192}[observation_mode]
         self.level_id = level_id
         self.render_mode = render_mode
         self.observation_mode = observation_mode
@@ -36,7 +45,7 @@ class ShadowDuoParallelEnv(ParallelEnv):
 
     @lru_cache(maxsize=None)
     def action_space(self, agent):
-        return spaces.Discrete({"light": 9, "shadow": 6}[agent])
+        return spaces.Discrete({"light":9,"shadow":6}[agent])
 
     def reset(self, seed=None, options=None):
         self._seed = seed
@@ -49,12 +58,22 @@ class ShadowDuoParallelEnv(ParallelEnv):
         """Select a level for the next reset, including curriculum stages."""
         if self.agents:
             raise RuntimeError("Change levels only between episodes")
+        from shadow_duo.game.mechanics_levels import MECHANICS_LEVELS
+        from shadow_duo.game.planning_levels import PLANNING_LEVELS
+        if level_id.split("@")[0] in MECHANICS_LEVELS and self.observation_mode not in ("mechanics","planning"):
+            raise ValueError("D09–D11 require mechanics observations")
+        if level_id.split("@")[0] in PLANNING_LEVELS and self.observation_mode != "planning":
+            raise ValueError("D12–D14 require planning observations")
         self.level_id = level_id
         self.world = World(level_id, level_override=level_override)
 
     def _vector(self, agent, full=False):
-        from .diverse_observation import diverse_vector
-        return diverse_vector(self.world, agent)
+        if self.observation_mode == "planning":
+            from .planning_observation import planning_vector
+            return planning_vector(self.world,agent)
+        from .diverse_observation import diverse_vector, mechanics_vector
+        vector = mechanics_vector if self.observation_mode == "mechanics" else diverse_vector
+        return vector(self.world, agent)
 
     def _observations(self):
         return {agent: self._vector(agent) for agent in self.agents}
@@ -71,6 +90,11 @@ class ShadowDuoParallelEnv(ParallelEnv):
         info = {"success": w.success, "death_reason": w.death_reason, "team_reward": reward,
                 "gems_collected": len(w.collected), "switches_completed": len(w.completed_switches),
                 "episode_step": w.episode_step, "level_id": self.level_id, "seed": self._seed}
+        if w.level.get("planning_version"):
+            info.update(light_energy=w.light_energy,energy_used=w.energy_used,
+                        energy_recharged=w.energy_recharged,energy_from_gems=w.energy_from_gems,
+                        visited_nodes=list(w.visited_nodes),route_progress=w.graph_progress,
+                        target_choices=list(w.target_choices))
         return {agent: info.copy() for agent in self.possible_agents}
 
     def step(self, actions):

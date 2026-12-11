@@ -1,0 +1,68 @@
+[
+  {
+    "level": "D12",
+    "checkpoint": "latest.pt",
+    "checkpoint_sha256": "8fc2f914a3a9f733936b0a0826774f67789ca63c9c96f4daf4e603af8acf396f",
+    "checkpoint_step": 12000000,
+    "seed": 20000,
+    "policy": "deterministic argmax; no scripted actions",
+    "success": true,
+    "death": false,
+    "steps": 792,
+    "frames": 793,
+    "fps": 15.0,
+    "duration_seconds": 52.87,
+    "resolution": [
+      960,
+      540
+    ],
+    "video": "universal_latest_D12.mp4",
+    "actions": "universal_latest_D12.json",
+    "replay_verified": true,
+    "selection": "first test seed"
+  },
+  {
+    "level": "D13",
+    "checkpoint": "latest.pt",
+    "checkpoint_sha256": "8fc2f914a3a9f733936b0a0826774f67789ca63c9c96f4daf4e603af8acf396f",
+    "checkpoint_step": 12000000,
+    "seed": 20000,
+    "policy": "deterministic argmax; no scripted actions",
+    "success": true,
+    "death": false,
+    "steps": 1034,
+    "frames": 1035,
+    "fps": 15.0,
+    "duration_seconds": 69.0,
+    "resolution": [
+      960,
+      540
+    ],
+    "video": "universal_latest_D13.mp4",
+    "actions": "universal_latest_D13.json",
+    "replay_verified": true,
+    "selection": "first test seed"
+  },
+  {
+    "level": "D14",
+    "checkpoint": "latest.pt",
+    "checkpoint_sha256": "8fc2f914a3a9f733936b0a0826774f67789ca63c9c96f4daf4e603af8acf396f",
+    "checkpoint_step": 12000000,
+    "seed": 20000,
+    "policy": "deterministic argmax; no scripted actions",
+    "success": false,
+    "death": true,
+    "steps": 4638,
+    "frames": 4639,
+    "fps": 15.0,
+    "duration_seconds": 309.27,
+    "resolution": [
+      960,
+      540
+    ],
+    "video": "universal_latest_D14.mp4",
+    "actions": "universal_latest_D14.json",
+    "replay_verified": true,
+    "selection": "first test seed"
+  }
+]

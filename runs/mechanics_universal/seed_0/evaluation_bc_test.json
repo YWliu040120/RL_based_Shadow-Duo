@@ -1,0 +1,68 @@
+{
+  "checkpoint": "bc.pt",
+  "episodes_per_level": 100,
+  "test_seeds": [
+    20000,
+    20099
+  ],
+  "note": "Full D09-D11 layouts and platform phases are fixed across reset seeds; deterministic repeats check reproducibility, not unseen-map generalization.",
+  "results": [
+    {
+      "level": "D09",
+      "split": "test",
+      "episodes": 100,
+      "policy": "/ssd/liuyaowei/RL_shadow_project/runs/mechanics_universal/seed_0/bc.pt",
+      "seed": 0,
+      "observation_mode": "mechanics",
+      "reward_mode": "potential",
+      "ablation": "none",
+      "success_rate": 1.0,
+      "team_return": 19.529215764705892,
+      "completion_steps_mean": 851.0,
+      "completion_steps_median": 851.0,
+      "death_rate": 0.0,
+      "timeout_rate": 0.0,
+      "gem_collection_rate": 1.0,
+      "shadow_use_rate": 0.5393654524089307,
+      "generation_rejection_rate": null
+    },
+    {
+      "level": "D10",
+      "split": "test",
+      "episodes": 100,
+      "policy": "/ssd/liuyaowei/RL_shadow_project/runs/mechanics_universal/seed_0/bc.pt",
+      "seed": 0,
+      "observation_mode": "mechanics",
+      "reward_mode": "potential",
+      "ablation": "none",
+      "success_rate": 1.0,
+      "team_return": 19.079271897435902,
+      "completion_steps_mean": 962.0,
+      "completion_steps_median": 962.0,
+      "death_rate": 0.0,
+      "timeout_rate": 0.0,
+      "gem_collection_rate": 1.0,
+      "shadow_use_rate": 0.25779625779625787,
+      "generation_rejection_rate": null
+    },
+    {
+      "level": "D11",
+      "split": "test",
+      "episodes": 100,
+      "policy": "/ssd/liuyaowei/RL_shadow_project/runs/mechanics_universal/seed_0/bc.pt",
+      "seed": 0,
+      "observation_mode": "mechanics",
+      "reward_mode": "potential",
+      "ablation": "none",
+      "success_rate": 0.0,
+      "team_return": -11.20864237245685,
+      "completion_steps_mean": null,
+      "completion_steps_median": null,
+      "death_rate": 0.0,
+      "timeout_rate": 1.0,
+      "gem_collection_rate": 0.4166666666666666,
+      "shadow_use_rate": 0.011666666666666669,
+      "generation_rejection_rate": null
+    }
+  ]
+}

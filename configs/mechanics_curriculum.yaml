@@ -1,0 +1,10 @@
+family: D
+levels: [D09, D10, D11]
+intro_levels: [D09, D10, D11]
+threshold: 0.8
+rehearsal_fraction: 0.2
+stages:
+  - [1]
+  - [2]
+  - [4]
+  - [7]

@@ -109,6 +109,20 @@ def diverse_level(level_id, seed=0, length=7):
 
 def diverse_actions(w):
     """Geometric witness: align light, cross to the objective, confirm together."""
+    if w.level.get("planning_version"):
+        from .planning_levels import planning_actions
+        return planning_actions(w)
+    if w.level.get("mechanics_version"):
+        from .mechanics_levels import mechanics_actions
+        if w.route_index < len(w.level["route"]):
+            node = w.level["route"][w.route_index]
+            if node.get("dynamic_bridge") or node.get("moving_platform"):
+                return mechanics_actions(w)
+    return geometric_actions(w)
+
+
+def geometric_actions(w):
+    """Controller for one static crossing; no high-level route selection."""
     if w.route_index >= len(w.level["route"]):
         return {"light": 4, "shadow": 2}
     node = w.level["route"][w.route_index]

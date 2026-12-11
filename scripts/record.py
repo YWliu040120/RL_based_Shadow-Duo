@@ -20,12 +20,13 @@ def main():
     parser.add_argument("--replay", help="Render an existing action replay instead of a policy")
     args = parser.parse_args()
     import imageio.v2 as imageio
-    with imageio.get_writer(args.output, fps=15) as writer:
+    with imageio.get_writer(args.output, fps=15, macro_block_size=1,
+                            output_params=["-movflags", "+faststart"]) as writer:
         if args.replay:
             replay(args.replay, render_mode="rgb_array", frame_callback=writer.append_data)
         else:
             model = load_policy(args.checkpoint) if args.checkpoint else None
-            observation_mode = getattr(model, "checkpoint_config", {}).get("observation_mode", "global") if model else "global"
+            observation_mode = getattr(model, "checkpoint_config", {}).get("observation_mode", "global") if model else None
             config = getattr(model, "checkpoint_config", {})
             env = ShadowDuoParallelEnv(args.level, render_mode="rgb_array", observation_mode=observation_mode,
                                        reward_mode=config.get("reward_mode", "dense"),
